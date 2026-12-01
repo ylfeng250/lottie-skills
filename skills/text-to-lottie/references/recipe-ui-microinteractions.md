@@ -1,68 +1,64 @@
-# Recipe: UI Microinteractions
+# 方案：UI 微交互
 
-Use for button states, toggles, feedback ticks, hover/click affordances,
-notifications, progress states, onboarding hints, empty-state feedback, and
-compact product UI motion.
+适用于按钮状态、开关切换、反馈勾选、悬停/点击交互提示、通知气泡、进度状态、新手引导提示、空状态反馈以及紧凑的产品级 UI 动效。
 
-## User-Language Aliases
+## 用户常用表达
 
-- "button press", "hover animation", "toggle switch", "tap feedback"
-- "toast notification", "progress bar", "confirmation feedback"
-- "empty state motion", "form success", "small UI interaction"
+- "button press"、"hover animation"、"toggle switch"、"tap feedback"（如：“按钮按压”、“悬停动画”、“切换开关”、“点击反馈”）
+- "toast notification"、"progress bar"、"confirmation feedback"（如：“轻提示通知”、“进度条”、“确认反馈”）
+- "empty state motion"、"form success"、"small UI interaction"（如：“空状态动效”、“表单提交成功”、“小型 UI 交互”）
 
-## Defaults
+## 默认规范
 
-- Short, responsive motion.
-- Preserve the user's UI style if source context exists.
-- Use subtle distances and clear state changes.
-- Make the state change the climax. Everything before it is setup; everything
-  after it is confirmation.
-- Believability comes from coherent state, not dense UI detail.
-- Transparent background unless demonstrating a full component card.
+- 动效短促、响应灵敏。
+- 若提供了源界面上下文，应严格延续用户的既有 UI 风格。
+- 位移幅度克制，状态切换清晰明确。
+- 将“状态变化”本身作为动画高潮：之前的一切都是铺垫，之后的一切都是确认反馈。
+- 真实感来自自洽统一的状态逻辑，而非堆砌密集的 UI 细节。
+- 除非需要展示完整的组件卡片，否则默认使用透明背景。
 
-## Presets
+## 预设风格
 
-- `soft-confirm`: success tick or status icon draws and settles.
-- `toggle-shift`: knob slides with color/opacity state change.
-- `button-press`: scale/brightness press and quick release.
-- `notification-pop`: small card/icon enters, holds, exits.
-- `progress-fill`: determinate bar/ring fill with readable easing.
-- `empty-nudge`: small illustration or icon prompts action without noise.
+- `soft-confirm`：成功对勾或状态图标柔和绘制并落位。
+- `toggle-shift`：滑块平移滑动，并同步伴随颜色或透明度状态切换。
+- `button-press`：缩放/亮度按压反馈后快速回弹释放。
+- `notification-pop`：小型卡片或图标入场、短暂停留后退场。
+- `progress-fill`：明确进度的条形或环形填充，配合易于感知的缓动节奏。
+- `empty-nudge`：轻量插画或图标自然引导用户操作，不造成视觉干扰。
 
-## Timing And Easing
+## 时长与缓动
 
-- Press/hover feedback: 8-18 frames.
-- Toggle/progress/state transition: 18-45 frames.
-- Notification enter/exit: 30-75 frames.
-- Use low-distance ease-out. Avoid large overshoot in functional UI.
+- 按压/悬停反馈：8-18 帧。
+- 开关/进度/状态过渡：18-45 帧。
+- 通知入场/退场：30-75 帧。
+- 采用小幅度的缓出（ease-out），在功能性 UI 中避免明显过冲。
 
-## Ask Only When Needed
+## 按需追问
 
-- Ask for the UI state pair if not clear.
-- Ask whether the animation is one-shot, reversible, or looped if ambiguous.
-- Ask for exact label/copy only when text appears in the animation.
+- 若未说明前后状态，询问具体的 UI 状态对（如开/关、默认/选中）。
+- 若交互模式不明确，询问动画是单次播放、可逆切换还是循环播放。
+- 仅当动画中包含文字时，询问确切的标签或文案内容。
 
-## Construction Notes
+## 构建要点
 
-- Keep state transitions reversible when practical.
-- Use consistent timing across related states.
-- When one value drives multiple properties, keep them synchronized: handle
-  position, fill amount, color, label, and dash style should agree.
-- Expose slots for accent color, label text, and progress value when useful.
-- Avoid large brand-intro motion in functional UI contexts.
+- 在可行情况下，将状态过渡设计为可逆结构。
+- 相关联的状态之间保持一致的时长与节奏。
+- 当同一个数值驱动多个属性时，必须保持同步：滑块位置、填充比例、颜色、文字标签与虚线样式应彼此呼应一致。
+- 按需暴露点缀色、标签文本和进度值等插槽。
+- 在功能性 UI 场景中，避免使用宏大的品牌片头式动效。
 
-## Common Failure Modes
+## 常见失败模式
 
-- Animation feels slow after a user action.
-- Motion is too large for the component's size.
-- State change is unclear without reading surrounding UI.
-- Active state, label, and geometry disagree.
-- Final state does not align to the component geometry.
+- 用户触发操作后，动画响应显得拖沓迟缓。
+- 运动幅度相对于组件自身尺寸过大。
+- 脱离周边 UI 上下文就看不懂状态发生了什么变化。
+- 激活状态、文案标签与几何位置相互矛盾。
+- 最终状态未能与组件几何边界精确对齐。
 
-## Acceptance Checks
+## 验收检查
 
-- Motion communicates the state change immediately.
-- UI state is coherent and readable without extra surrounding context.
-- No element jumps, clips, or overshoots awkwardly.
-- The animation still reads when viewed small.
-- Timing feels responsive at 60 fps.
+- 动效能第一时间清晰传达状态变化。
+- 无需额外上下文，UI 状态本身即自洽易懂。
+- 没有任何元素出现突兀跳变、裁切或尴尬的过冲。
+- 缩小尺寸查看时依然清晰可读。
+- 在 60 fps 帧率下交互响应干脆利落。

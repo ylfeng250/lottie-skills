@@ -1,109 +1,89 @@
-# Recipe: Visual Effects
+# 配方：视觉特效（Visual Effects）
 
-Use for glass/metal/shader-like sweeps, glow, gradient and fill effects, light
-passes, playful bubbles, bursts, sparkles, confetti-like accents, and effect-led
-animations.
+适用于玻璃/金属/类着色器扫光、发光、渐变与填充特效、光影掠过、俏皮气泡、迸发、星光闪烁、彩屑感点缀以及特效主导的动画。
 
-This recipe is usually secondary. Use it as primary only when the effect itself
-is the main deliverable.
+本配方通常作为辅助配方使用；仅当特效本身就是主要交付物时，才将其作为主配方。
 
-## User-Language Aliases
+## 用户常见表达
 
-- "add a glow", "glass sweep", "metal shine", "gradient wave"
-- "bubble burst", "playful pop", "sparkle", "shine pass"
-- "fill effect", "liquid reveal", "make it feel premium"
+- “加个发光效果”、“玻璃扫光”、“金属光泽”、“渐变波浪”
+- “气泡迸发”、“俏皮弹出”、“闪光点缀”、“高光掠过”
+- “填充特效”、“液体揭示”、“让它看起来更有质感/高级感”
 
-## Defaults
+## 默认规则
 
-- Keep the base composition readable without the effect.
-- Use effects to reveal, emphasize, or transition, not as constant decoration.
-- Every effect needs a job: reveal, emphasis, transition, state feedback, or
-  material behavior.
-- Effects cannot compensate for weak hierarchy, spacing, or final-frame
-  composition. Revise the base design first.
-- Treat blur, glow, glass, chrome, dither, true 3D, and displacement as
-  render-risky. Approximate with vector shapes or bake as assets.
-- Prefer simple Lottie shapes, gradients, masks, and opacity layers over
-  renderer-specific filters.
-- Preserve transparent output when used with logos, icons, overlays, or SVG
-  assets.
+- 即使去掉特效，基础构图也必须保持清晰可读。
+- 特效用于揭示、强调或转场，而不是无休止的常驻装饰。
+- 每个特效都必须承担明确职责：揭示、强调、转场、状态反馈或材质表现。
+- 特效无法弥补薄弱的视觉层级、间距或终帧构图，必须先修正基础设计。
+- 将模糊（blur）、发光（glow）、玻璃、镀铬、抖动（dither）、真 3D 和置换（displacement）视为高渲染风险项：应使用矢量形状近似模拟，或烘焙为位图素材。
+- 优先使用基础 Lottie 形状、渐变、遮罩和不透明度图层，而非依赖特定渲染器的滤镜。
+- 与 Logo、图标、叠加层或 SVG 素材配合使用时，保持透明背景输出。
 
-## Presets
+## 预设
 
-- `glass-sweep`: translucent angled pass across text, logo, or product.
-- `metal-sheen`: narrow highlight sweep with quick fade and subtle contrast.
-- `soft-glow`: restrained halo pulse behind the hero subject.
-- `gradient-fill`: color/fill transition moving across a shape or word.
-- `bubble-burst`: playful circles expand/fade around a success or reveal.
-- `spark-accent`: tiny highlights appear around a final settle.
-- `ambient-field`: one anchor generates a quiet two-tone field or loop behind
-  the main content.
-- `phase-primitive`: one repeated primitive animates with offset timing and a
-  seamless loop.
+- `glass-sweep`：半透明斜向扫光掠过文字、Logo 或产品表面。
+- `metal-sheen`：窄幅高光掠过，快速淡出并呈现克制的明暗对比。
+- `soft-glow`：主体背后克制的光晕脉动。
+- `gradient-fill`：色彩/填充过渡在形状或文字上平滑扫过。
+- `bubble-burst`：俏皮圆点在成功反馈或揭示时刻向外扩散并淡出。
+- `spark-accent`：细小星光高光在终帧落位周围闪现。
+- `ambient-field`：由单一锚点在主内容后方生成安静的双色调氛围场或循环动态。
+- `phase-primitive`：单一重复基础图元通过相位错开形成无缝循环动画。
 
-## Purpose Pairings
+## 用途配对指南
 
-- Replace random glow with a focal halo tied to the hero subject, active state,
-  or final settle.
-- Replace loose circles with action-state feedback, ports, badges, particles
-  from a burst origin, or remove them.
-- Replace generic sweeps with masked material passes across a specific surface:
-  logo edge, text face, card glass, product screen, or metal rim.
-- Replace muddy gradients with semantic fills: progress, selection, heat,
-  transfer, reveal, or brand color transition.
-- Treat "premium" as restraint, crisp masking, material consistency, and a clean
-  final frame, not more glow.
-- Treat "technical" as precision, structure, and information clarity, not neon
-  decoration.
-- Prefer a field generated from the hero subject over generic particle scatter.
+- 用绑定到主体、激活态或终帧落位的焦点光晕，替代随意的发光效果。
+- 将零散漂浮的圆点转化为操作状态反馈、接口端口、徽章或从迸发原点散出的粒子，否则直接删除。
+- 用带遮罩的材质扫光掠过具体表面（Logo 边缘、文字表面、卡片玻璃、产品屏幕或金属边框），替代泛泛的扫光。
+- 用语义化填充（进度、选中态、热度、传输、揭示或品牌色过渡），替代浑浊的渐变。
+- 将“高级感（premium）”理解为克制、利落的遮罩、材质一致性与干净的终帧，而不是堆砌更多发光。
+- 将“技术感（technical）”理解为精准、结构化与信息清晰度，而不是霓虹灯装饰。
+- 优先选择由主体衍生出的氛围场，而非泛泛的粒子散射。
 
-## Timing And Easing
+## 时间与缓动
 
-- Sweeps: 30-75 frames, usually faster than the main reveal.
-- Glow pulses: 45-90 frames, low amplitude.
-- Bursts: 20-45 frames, quick expansion and fade.
-- Use ease-out on expansion, linear or near-linear on light passes, and avoid
-  long lingering effects unless ambient motion is requested.
+- 扫光类：30-75 帧，通常快于主揭示动画。
+- 光晕脉动：45-90 帧，保持低幅度变化。
+- 迸发类：20-45 帧，快速扩张并淡出。
+- 扩张动效使用缓出（ease-out），光影掠过使用线性或近线性缓动；除非要求氛围循环，否则避免特效长时间滞留。
 
-## Ask Only When Needed
+## 仅在必要时询问
 
-- Ask whether the desired feel is premium, playful, technical, or magical if the
-  prompt only says "make it cool".
-- Ask whether the effect should loop if it sounds ambient.
-- Ask for brand color constraints when effects change the palette.
+- 如果提示词只说“做酷炫一点”，询问期望气质是高级质感、俏皮活泼、技术感还是奇幻感。
+- 如果描述偏氛围感，询问特效是否需要循环播放。
+- 当特效会改变整体配色时，询问品牌色限制。
 
-## Construction Notes
+## 构建要点
 
-- Keep effect layers separate and named.
-- Clip/sweep effects with masks only when necessary and verify all frames.
-- For ambient/generative effects, use one anchor, one field, one ground, and one
-  motion archetype.
-- Bake particle, orbit, noise, and expression-like systems to keyframes.
-- Use additive-looking color choices cautiously; Skottie/browser output can vary.
-- Limit effects on text until legibility is confirmed.
-- For typography, use accents or effects only when they support reading rhythm,
-  text reveal, word emphasis, or semantic motion.
+- 将特效图层独立拆分并清晰命名。
+- 仅在必要时使用遮罩裁切/扫光，并逐帧检查渲染效果。
+- 制作氛围/生成式特效时，遵循“一锚点、一氛围场、一底色、一运动原型”原则。
+- 将粒子、轨道、噪点和类表达式系统全部烘焙为关键帧。
+- 谨慎使用类似叠加（additive）混合的色彩搭配，Skottie 与浏览器渲染结果可能存在差异。
+- 在确认文字清晰可读之前，克制在文字上添加特效。
+- 用于字体排版时，仅当点缀或特效有助于阅读节奏、文字揭示、关键词强调或语义运动时才使用。
 
-## Common Failure Modes
+## 常见失败模式
 
-- Effect overwhelms the message.
-- Glow or sweep clips at canvas edges.
-- Gradient/fill effects become muddy.
-- Playful bursts feel random because they are not tied to an action beat.
-- Decorative effects hide weak composition instead of improving it.
-- Premium treatment becomes a pile of glow, glass, and gradients.
-- Render-only effects are promised as native vector Lottie behavior.
-- Ambient field becomes generic wallpaper unrelated to the subject.
-- Typography effects become filler instead of supporting the phrase.
-- Effect layers make the object budget feel crowded.
+- 特效喧宾夺主，盖过了核心信息。
+- 发光或扫光在画布边缘被生硬裁切。
+- 渐变/填充特效显得发灰浑浊。
+- 俏皮迸发未与动作节拍绑定，显得突兀随机。
+- 用装饰性特效掩盖薄弱构图，而非优化基础设计。
+- 所谓“高级感处理”沦为发光、玻璃和渐变的胡乱堆砌。
+- 把仅特定渲染器支持的效果当作原生矢量 Lottie 能力来承诺。
+- 氛围场沦为与主体无关的通用壁纸。
+- 排版特效变成无意义的填充物，未能服务于文案表达。
+- 特效图层过多，导致整体元素预算显得拥挤杂乱。
 
-## Acceptance Checks
+## 验收检查
 
-- Effect supports the primary recipe's message.
-- Effect purpose is identifiable even in the final frame.
-- Base composition remains strong if the effect is removed.
-- Ambient/generative effects are semantically anchored and loop cleanly.
-- Typography effects help the viewer read or feel the phrase.
-- Final frame is clean after the effect passes.
-- No effect layer creates unintended background pixels.
-- Skottie render matches the intended intensity and clipping.
+- 特效有效支撑了主配方的核心信息。
+- 即使在终帧中，也能看清特效所承担的作用。
+- 移除特效后，基础构图依然扎实有力。
+- 氛围/生成式特效与主体语义锚定，且循环自然无缝。
+- 排版特效帮助观众更好地阅读或感知文案情绪。
+- 特效掠过后的终帧干净利落。
+- 没有任何特效图层产生意外的背景杂像素。
+- Skottie 渲染结果的强度与裁切范围符合预期。

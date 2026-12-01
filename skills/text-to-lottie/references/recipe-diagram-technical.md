@@ -1,106 +1,88 @@
-# Recipe: Diagram And Technical Animation
+# 配方：图表与技术动效（Diagram And Technical Animation）
 
-Use for technical diagrams, flow traces, line animations, callouts, architecture
-explainer graphics, process steps, and data/connection reveals.
+适用于技术架构图、流程追踪、线条动效、标注呼出、架构解说图形、工艺/流程步骤以及数据/连接关系揭示。
 
-## User-Language Aliases
+## 用户常见表达
 
-- "trace this diagram", "animate the flow", "show the pipeline"
-- "technical line animation", "callout animation", "draw the connection"
-- "architecture explainer", "step-by-step diagram", "network/path reveal"
+- “给这个图表加描绘动画”、“让流程动起来”、“展示流水线”
+- “技术线条动画”、“标注呼出动画”、“把连线画出来”
+- “架构解说”、“分步流程图”、“网络/路径揭示”
 
-## Defaults
+## 默认规则
 
-- Prioritize clarity over decoration.
-- Follow the object budget in `design-taste.md`: start with the smallest set of
-  nodes, paths, labels, and accents that explains the system.
-- Reveal in the order the viewer should understand the system.
-- Do not treat "technical" as dark grid, blue arrows, empty rounded cards, and
-  decorative circles. Pick a concrete visual system.
-- Use transparent background for overlays/assets; use slotted background for
-  full-frame explainers.
-- Read `svg-compatibility.md` when the source diagram is SVG.
+- 清晰度永远高于装饰性。
+- 遵循 `design-taste.md` 中的元素预算：从能把系统讲清楚的最小节点、路径、标签和点缀集合出发。
+- 按照观众理解系统的逻辑顺序进行揭示。
+- 不要把“技术感”刻板地等同于深色网格 + 蓝色箭头 + 空心圆角卡片 + 装饰圆点，应选定一套具体的视觉体系。
+- 叠加层/组件素材使用透明背景；全画面解说场景使用带插槽的背景。
+- 当源图表为 SVG 时，务必先阅读 `svg-compatibility.md`。
 
-## Before Authoring
+## 制作前准备
 
-- Define the final-frame topology: primary path, supporting clusters, callout
-  positions, and strongest still-frame read.
-- Choose a visual system: editorial light, product UI, schematic minimal,
-  branded system map, dense dashboard detail, or presentation-grade explainer.
-- Choose the structural relationship: chain for sequence, bracket for
-  part-whole, orbit for convergence, radial for system, grid for comparison,
-  or hairline rows for evidence.
-- Decide the node/detail strategy. Each node should communicate role, state,
-  sequence, metric, UI fragment, icon, or label.
-- Decide what the lines mean: data flow, dependency, sequence, ownership, or
-  state transition.
-- Keep believability separate from density: use coherent system states and
-  clear workflow labels instead of fake technical micro-detail.
+- 明确终帧拓扑结构：主路径、辅助集群、标注位置以及最具信息量的静帧读图效果。
+- 选定一种视觉体系：轻盈编辑风、产品 UI 风、极简原理图风、品牌化系统地图、高密度仪表盘细节风或演示级解说风。
+- 确定结构关系：链式结构表达顺序、括号/分组表达整体与部分、轨道表达汇聚、放射状表达中心系统、网格表达对比、细线列表行表达依据与条目。
+- 规划节点/细节策略：每个节点都应传达角色、状态、顺序、指标、UI 片段、图标或标签中的至少一种有效信息。
+- 明确连线语义：数据流、依赖关系、执行顺序、归属关系或状态流转。
+- 将“可信度”与“堆砌密度”区分开：用连贯的系统状态和清晰的工作流标签建立专业感，而不是填充虚假的技术微细节。
 
-## Presets
+## 预设
 
-- `flow-trace`: lines draw in path order, nodes activate after connection.
-- `callout-pop`: labels or badges enter after their target is visible.
-- `scan-highlight`: highlight travels across a path or system segment.
-- `node-network`: nodes appear in clusters, connections follow.
-- `step-build`: diagram builds one logical step at a time.
-- `orbit-system`: radial nodes draw in, orbit subtly, and counter-rotate labels
-  to keep them upright.
+- `flow-trace`：连线按路径顺序描绘，连接到达后对应节点被激活。
+- `callout-pop`：标签或徽章在目标对象可见后再弹出。
+- `scan-highlight`：高亮光束沿路径或系统区段扫过。
+- `node-network`：节点按集群显现，随后展开连接关系。
+- `step-build`：图表按逻辑步骤逐步搭建呈现。
+- `orbit-system`：放射/轨道节点绘制入场并轻微公转，同时对标签做反向旋转以保持正向可读。
 
-## Timing And Easing
+## 时间与缓动
 
-- Simple diagram: 75-150 frames.
-- Multi-step explainer: 150-300 frames.
-- Use linear or near-linear trim for technical traces, with eased activation for
-  nodes and labels.
-- Hold after each major step long enough for comprehension.
+- 简单图表：75-150 帧。
+- 多步骤解说图：150-300 帧。
+- 技术轨迹连线使用线性或近线性修剪路径，节点与标签激活使用带缓动的动画。
+- 每个关键步骤完成后留出足够停顿，确保观众理解。
 
-## Ask Only When Needed
+## 仅在必要时询问
 
-- Ask for the intended reading order if it is not clear from the diagram.
-- Ask whether labels should be editable when text is prominent.
-- Ask full-frame vs transparent only if destination is unclear.
+- 如果从图表本身无法判断阅读顺序，向用户确认预期顺序。
+- 当文字占比较高时，询问标签是否需要支持可编辑。
+- 仅在投放场景不明确时，询问采用全画面还是透明背景。
 
-## Construction Notes
+## 构建要点
 
-- Separate paths, nodes, labels, and highlights.
-- Use trim paths for lines and small opacity/scale settles for nodes.
-- Avoid path morphing; technical diagrams need stable geometry.
-- Keep labels aligned and readable throughout the trace.
-- Give each node useful interior detail: icon, number, small label, status dot,
-  mini UI row, thumbnail, metric, or port.
-- Use arrows only when direction is ambiguous. Vary line weight, opacity, or
-  style to show primary and secondary flow.
-- Use grids as alignment structure or axes, not decorative wallpaper.
-- Turn floating circles into ports, status indicators, badges, or remove them.
-- Use tonal rings, hairlines, halftone-like dots, or subtle value steps for
-  depth before glow or shadows.
-- For orbit/radial systems, counter-rotate text/icons if the parent rotates.
-- If the final frame feels crowded, reduce nodes, merge labels, or emphasize the
-  primary path before adding more detail.
+- 将路径、节点、标签和高亮分别独立成组/分层。
+- 线条使用修剪路径（trim paths），节点使用克制的不透明度/缩放落位。
+- 避免路径变形；技术图表需要稳定、可信的几何形态。
+- 在整个描绘过程中，始终保持标签对齐与清晰可读。
+- 为每个节点赋予有意义的内部细节：图标、编号、简短标签、状态圆点、迷你 UI 行、缩略图、指标或端口。
+- 仅在方向容易产生歧义时使用箭头；可通过线宽、不透明度或线型区分主流程与辅流程。
+- 将网格用作对齐结构或坐标系，而非装饰性背景壁纸。
+- 把漂浮的圆点转化为端口、状态指示灯或徽章，否则移除。
+- 在使用发光或阴影之前，优先通过色调圆环、细线、半调点阵或微妙明度层级来营造层次感。
+- 制作轨道/放射状系统时，若父级旋转，务必对文字/图标施加反向旋转。
+- 如果终帧显得拥挤，先精简节点、合并标签或突出主路径，而不是继续堆砌细节。
 
-## Common Failure Modes
+## 常见失败模式
 
-- Everything reveals at once, losing the explanation.
-- Lines draw opposite the intended flow.
-- Labels overlap or appear before their target.
-- Decorative effects reduce technical clarity.
-- Empty rounded rectangles make the diagram feel placeholder-like.
-- Dark grid plus blue arrow chains make the scene feel generic unless requested.
-- Generic node mesh suggests "technical" without explaining a relationship.
-- Large blank regions weaken the final poster frame.
-- Fake complexity adds visual noise without explaining the system.
-- Dense meaningful-looking detail makes the system harder to understand.
+- 所有元素同时出现，失去了分步解说的意义。
+- 线条绘制方向与实际流程方向相反。
+- 标签相互重叠，或在目标对象出现之前就提前弹出。
+- 装饰特效削弱了技术信息的清晰度。
+- 空洞的圆角矩形让图表像未填内容的占位模板。
+- 除非明确要求，否则深色网格加蓝色箭头链显得千篇一律。
+- 泛泛的节点网只营造了“技术氛围”，却没讲清任何实际关系。
+- 大片无意义的空白削弱了终帧海报感。
+- 虚假复杂度制造视觉噪音，无助于理解系统。
+- 看似信息密集的细节反而增加了系统的理解成本。
 
-## Acceptance Checks
+## 验收检查
 
-- The reveal order explains the system.
-- Final frame is a clean, accurate diagram.
-- Lines, arrows, labels, and callouts stay readable.
-- Nodes contain enough information to be meaningful without the animation.
-- The final topology feels balanced, with intentional negative space.
-- Decoration has a job: grouping, state, brand, attention, or structure.
-- Diagram structure communicates the relationship without relying on labels
-  alone.
-- Detail improves comprehension without crowding the final composition.
-- SVG source diagrams preserve holes, clipping, and intersections.
+- 揭示顺序准确讲清了系统运行逻辑。
+- 终帧是一张干净、准确、可直接使用的架构/流程图。
+- 线条、箭头、标签与标注全程清晰可读。
+- 即使不播放动画，各节点自身也包含足够有意义的信息。
+- 终帧拓扑平衡，留白有明确意图。
+- 所有装饰元素均承担具体职责：分组、状态、品牌、引导视线或结构支撑。
+- 图表结构本身就能传达关系，而不必完全依赖文字标签。
+- 细节提升了理解效率，且未令终帧显得拥挤。
+- SVG 源图表中的镂空、裁切与交点均得到准确保留。

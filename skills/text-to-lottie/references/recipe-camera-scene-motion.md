@@ -1,65 +1,62 @@
-# Recipe: Camera And Scene Motion
+# 配方：镜头与场景运动（Camera And Scene Motion）
 
-Use for camera-following motion, pan, zoom, parallax, layered scene movement,
-hero pushes, product screenshot tours, and animated scene framing.
+适用于镜头跟随运动、平移（pan）、缩放（zoom）、视差（parallax）、分层场景位移、主角推镜、产品截图巡览以及动态取景构图。
 
-## User-Language Aliases
+## 用户常见表达
 
-- "pan across this", "zoom into the product", "camera follow"
-- "parallax scene", "Ken Burns style", "move through the interface"
-- "push in", "pull back", "follow the path", "scene motion"
+- “平移扫过这个画面”、“拉近放大到产品上”、“镜头跟随”
+- “视差场景”、“肯·伯恩斯（Ken Burns）风格”、“在界面中穿行”
+- “推镜”、“拉远”、“沿路径跟随”、“场景运镜”
 
-## Defaults
+## 默认规则
 
-- Choose one dominant camera idea: push, pull, pan, follow, or parallax.
-- Keep the main subject readable throughout the move.
-- Use full-frame background policy unless the result is a transparent asset.
-- Treat camera motion as attention direction, not decoration.
-- Use camera motion to improve attention and final-frame framing, not to hide a
-  weak composition.
+- 只选定一种主导运镜思路：推镜、拉镜、平移、跟随或视差。
+- 整个运镜过程中保持核心主体清晰可读。
+- 除非输出为透明素材，否则采用全画面背景策略。
+- 将镜头运动视为引导注意力的工具，而非纯装饰。
+- 用镜头运动优化视线引导与终帧构图，而不是拿运镜去掩盖薄弱的版式设计。
 
-## Presets
+## 预设
 
-- `premium-push`: slow push-in with subtle foreground/background separation.
-- `guided-pan`: horizontal or vertical pan revealing steps in order.
-- `focus-follow`: camera follows one hero object or path.
-- `layered-parallax`: foreground/midground/background move at different rates.
-- `product-tour`: screenshot/product card moves through 2-3 feature beats.
+- `premium-push`：缓慢推镜，搭配细微的前景/背景景深分离感。
+- `guided-pan`：水平或垂直平移，按逻辑顺序依次揭示步骤。
+- `focus-follow`：镜头紧随单一主角对象或核心路径移动。
+- `layered-parallax`：前景、中景、背景按不同速率移动营造空间层次。
+- `product-tour`：产品截图或功能卡片在 2-3 个特性节拍之间流畅巡览。
 
-## Timing And Easing
+## 时间与缓动
 
-- Compact camera move: 60-120 frames.
-- Product or scene tour: 120-240 frames.
-- Use smoother easing than object motion; abrupt camera stops feel cheap.
-- Hold briefly after the camera arrives so the final message lands.
+- 紧凑型运镜：60-120 帧。
+- 产品或场景巡览：120-240 帧。
+- 镜头缓动应比单个物体运动更柔和顺滑；生硬急停的镜头会显得廉价。
+- 镜头到位后留出短暂定格，让最终信息稳稳落地。
 
-## Ask Only When Needed
+## 仅在必要时询问
 
-- Ask which subject to follow if the scene has multiple heroes.
-- Ask output size/platform if framing depends on aspect ratio.
-- Ask whether text must remain readable throughout the move when uncertain.
+- 若场景中存在多个主角，询问镜头应跟随哪一个。
+- 若取景构图强依赖画幅比例，询问目标尺寸或投放平台。
+- 当不确定文字是否需要在运镜全程保持可读时，向用户确认。
 
-## Construction Notes
+## 构建要点
 
-- Prefer grouped/parented transforms over animating every child independently.
-- Keep scale changes modest unless the move is the concept.
-- Counter-animate text or labels if camera motion makes them hard to read.
-- Use parallax only when layered depth exists or can be built cleanly.
-- If the final frame feels like an accidental crop, revise the layout or camera
-  endpoint before adding more movement.
+- 优先通过编组/父子级变换统一控制运镜，避免逐个子图层独立打关键帧。
+- 除非缩放本身就是核心创意，否则缩放幅度应保持克制。
+- 如果镜头运动导致文字或标签难以阅读，对文字施加反向补偿动画。
+- 仅在画面确实具备分层景深或能干净构建层次时使用视差效果。
+- 如果终帧看起来像不小心裁偏了画面，先调整布局或镜头终点，再考虑增加运动。
 
-## Common Failure Modes
+## 常见失败模式
 
-- Camera crops the hero subject or text.
-- Parallax layers move without a clear depth hierarchy.
-- Motion sickness from too much scale/position change.
-- Final frame feels like an accidental crop.
-- Camera motion adds energy but does not improve hierarchy or framing.
+- 运镜把主角或核心文字裁切出了画面。
+- 视差各层运动速率混乱，缺乏清晰的景深层级。
+- 缩放或位移幅度过大，引起观看眩晕感。
+- 终帧像一次意外裁切，构图不完整。
+- 镜头运动只增加了画面躁动感，却没有改善视觉层级或取景焦点。
 
-## Acceptance Checks
+## 验收检查
 
-- The viewer's eye follows the intended subject.
-- Important text remains readable or resolves quickly.
-- First and final frames are clean compositions.
-- Camera motion enhances the message instead of hiding weak layout.
-- Final camera position lands on the strongest still frame.
+- 观众视线自然跟随预期主体移动。
+- 重要文字全程保持可读，或能迅速稳定呈现。
+- 首帧和终帧均为干净完整的构图。
+- 镜头运动有效强化了信息传达，而非掩盖糟糕的布局。
+- 镜头最终停留在最具表现力的静帧构图上。

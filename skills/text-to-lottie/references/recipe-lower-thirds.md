@@ -1,62 +1,58 @@
-# Recipe: Lower Thirds
+# 方案：字幕条（Lower Thirds）
 
-Use for lower thirds, name tags, chyron, caption straps, speaker IDs, social
-handles, labels, and transparent overlay text.
+适用于下三分之一标题栏（lower thirds）、姓名条、滚动信息条（chyron）、字幕带、演讲者身份牌、社交媒体账号浮层、标签以及透明叠加文本。
 
-## User-Language Aliases
+## 用户常用表达
 
-- "lower third", "speaker label", "name and title", "caption bar"
-- "social handle overlay", "YouTube tag", "news chyron", "name strap"
+- "lower third"、"speaker label"、"name and title"、"caption bar"（如：“字幕条”、“演讲者标签”、“姓名与头衔条”、“说明栏”）
+- "social handle overlay"、"YouTube tag"、"news chyron"、"name strap"（如：“社媒账号浮层”、“YouTube 标签”、“新闻字幕条”、“人名条”）
 
-## Defaults
+## 默认规范
 
-- Transparent background.
-- Keep within safe margins and avoid the canvas edges.
-- Prioritize legibility and quick comprehension.
-- Ask for name/title/copy if missing; otherwise create editable slots when text
-  editing is expected.
+- 默认使用透明背景。
+- 严格控制在安全边距内，避免紧贴画布边缘。
+- 优先保障文字易读性与快速信息获取。
+- 若缺少姓名、头衔或文案，主动询问补充；当预期需要后续改字时，创建可编辑插槽。
 
-## Presets
+## 预设风格
 
-- `clean-slide`: bar or text slides in, content fades, soft settle.
-- `broadcast-snap`: fast blocks with crisp stagger and confident exit.
-- `minimal-line`: thin accent line draws, text follows.
-- `pill-reveal`: rounded container scales/masks open around text.
-- `social-tag`: icon/handle enters with compact bounce and hold.
-- `caption-strap`: understated bar with strong text legibility.
+- `clean-slide`：底条或文字滑入，内容淡入并柔和落位。
+- `broadcast-snap`：利落的色块快节奏入场、干脆的错峰排列与果断退场。
+- `minimal-line`：纤细的点缀线率先绘出，文字随之显现。
+- `pill-reveal`：圆角胶囊容器围绕文字缩放或遮罩展开。
+- `social-tag`：图标与账号名以紧凑微弹效果入场并停留。
+- `caption-strap`：低调克制的底条，确保文字具备极强可读性。
 
-## Timing And Easing
+## 时长与缓动
 
-- Entry: 45-90 frames.
-- Exit: 30-60 frames when requested.
-- Use snappy ease-out for bars and softer ease for text.
-- Keep the held state stable for reuse in editing timelines.
+- 入场：45-90 帧。
+- 退场（如需要）：30-60 帧。
+- 底条采用利落干脆的缓出（ease-out），文字采用更柔和的缓动。
+- 定格停留状态需保持完全稳定，方便剪辑时间线复用。
 
-## Ask Only When Needed
+## 按需追问
 
-- Ask for exact name/title/handle if absent.
-- Ask whether an exit animation is needed if the user says "reusable" or
-  "broadcast".
-- Ask for placement only if bottom-left/default safe placement conflicts with
-  the request.
+- 若未提供，询问确切的姓名、头衔或账号文案。
+- 如果用户提到“可复用”或“广电/直播用”，询问是否需要配套退场动画。
+- 仅当默认的左下角安全位置与用户需求冲突时，再询问摆放位置。
 
-## Construction Notes
+## 构建要点
 
-- Expose slots for name, subtitle, accent color, and optional bar color.
-- Keep lower-third elements grouped for easy positioning.
-- Use masks for clean container reveals rather than clipping through the canvas.
-- Leave safe margins for broadcast/video overlays.
+- 为姓名、副标题、点缀色及可选底条颜色暴露插槽。
+- 将字幕条相关元素编组管理，便于整体调整位置。
+- 使用遮罩实现干净的容器展开，避免直接裁切出画布外框。
+- 为视频/广电画面叠加预留充足的安全边距。
 
-## Common Failure Modes
+## 常见失败模式
 
-- Text is too small to read over real footage.
-- Overlay occupies too much of the frame.
-- Entry motion distracts from the speaker/content.
-- Background is accidentally opaque.
+- 叠加在真实视频画面上时，字号过小难以辨认。
+- 浮层占据画面面积过大，遮挡主体。
+- 入场动效过于花哨，分散观众对演讲者或主内容的注意力。
+- 背景意外输出为不透明色块。
 
-## Acceptance Checks
+## 验收检查
 
-- Text is readable over varied backgrounds.
-- The animation is transparent unless a background is explicitly requested.
-- Entry and exit do not obscure too much of the frame.
-- Final held state feels balanced and broadcast-ready.
+- 文字在多样化背景画面上均清晰可读。
+- 除非明确要求背景，否则动画保持透明背景。
+- 入场与退场过程不过度遮挡画面主体。
+- 最终停留态布局均衡，达到可直接用于播出的成片水准。

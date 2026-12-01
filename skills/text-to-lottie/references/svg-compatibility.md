@@ -1,81 +1,61 @@
-# SVG Compatibility
+# SVG 兼容性
 
-Use this reference whenever the source artwork is SVG or the output depends on
-SVG-like path behavior.
+每当源素材为 SVG，或输出效果依赖类 SVG 路径行为时，请参考本文档。
 
-## Prevention-First Intake
+## 预防优先的导入检查
 
-- Inspect the `viewBox`, width, height, coordinate origin, groups, masks,
-  gradients, style tags, and text before animating.
-- Preserve the intended viewBox and scale the Lottie composition around it.
-- Inline or resolve CSS-dependent styling. Avoid external classes, inherited
-  styles, web fonts, CSS variables, and filters that Skottie may not match.
-- Keep layer names meaningful when splitting paths for animation.
-- Compare the settled Lottie frame against the source SVG before finishing.
+- 在制作动画前，先检查 `viewBox`、宽高、坐标原点、分组、遮罩、渐变、`style` 标签以及文本元素。
+- 保留原始 `viewBox` 意图，并围绕它来缩放 Lottie 合成。
+- 内联或解析依赖 CSS 的样式。避免使用外部类、继承样式、Web 字体、CSS 变量以及 Skottie 可能无法匹配渲染的滤镜。
+- 为动画拆分路径时，保持图层命名清晰、具有语义。
+- 在交付前，将 Lottie 最终静止帧与源 SVG 进行对比校验。
 
-## Geometry Cleanup
+## 几何清理
 
-- Resolve nested transforms into path/group coordinates when practical.
-- Expand strokes to fills when stroke joins, caps, dash behavior, or scaling may
-  render differently in Skottie or downstream players.
-- Keep strokes as strokes when trim-path drawing is the animation itself, but
-  verify cap/join behavior.
-- Flatten unnecessary groups, but keep semantically useful groups for animation
-  control.
-- Avoid fragile boolean intersections when a simple separate path stack is
-  visually equivalent.
+- 在可行情况下，将嵌套变换（nested transforms）合并解析到路径或分组坐标中。
+- 当描边连接（joins）、端点（caps）、虚线表现或缩放行为在 Skottie 或下游播放器中可能渲染不一致时，将描边扩展为填充。
+- 当动画本身依赖修剪路径（trim-path）绘制效果时，保留描边形态，但需验证端点与连接处的渲染表现。
+- 扁平化多余的分组，但保留对动画控制有语义价值的分组。
+- 当简单的独立路径叠放即可达到相同视觉效果时，避免使用脆弱的布尔交集运算。
 
-## Fill Rules And Compound Paths
+## 填充规则与复合路径
 
-- Watch self-intersections, compound paths, and holes. Even-odd and non-zero
-  fill rules can differ after conversion.
-- Prefer clean compound paths with explicit intended holes.
-- If a shape relies on overlapping subpaths to cancel areas, consider splitting
-  or rebuilding it into simpler visible shapes.
-- Verify holes at frame `0`, during reveal, and at the settled frame.
+- 留意自相交路径、复合路径及镂空孔洞。奇偶规则（even-odd）与非零规则（non-zero）在转换后可能产生差异。
+- 优先使用结构清晰、镂空意图明确的复合路径。
+- 如果某个图形依赖重叠子路径来抵消区域，建议将其拆分或重建为更简单的可见形状。
+- 在第 `0` 帧、显现过程中以及最终静止帧上，分别检查镂空区域是否正确。
 
-## Masks, Clips, Gradients, And Effects
+## 遮罩、裁剪、渐变与特效
 
-- Use masks and clip paths only when needed; simple grouped shapes are safer.
-- If a mask moves, check all masked frames for popping or disappearing content.
-- Prefer simple linear/radial gradients. Provide solid fallback shapes if the
-  look is critical.
-- Rebuild SVG filters, shadows, blurs, and blend modes as simple Lottie shapes
-  or restrained effect layers where possible.
-- Align crisp icon geometry to avoid fuzzy fractional-pixel edges.
+- 仅在必要时使用遮罩和裁剪路径；简单的分组形状更稳妥。
+- 如果遮罩本身在运动，请检查所有受遮罩影响的帧，防止内容跳变或意外消失。
+- 优先使用简单的线性渐变或径向渐变。如果视觉外观至关重要，应提供纯色兜底形状。
+- 尽可能将 SVG 滤镜、阴影、模糊和混合模式重建为简单的 Lottie 形状或克制的特效图层。
+- 对齐精细图标的几何像素，避免出现模糊的亚像素边缘。
 
-## Text And Morphing
+## 文本与路径变形
 
-- Convert SVG text to paths when exact typography matters or font availability is
-  uncertain.
-- Keep text editable only when the player text-slot behavior is the main need.
-- Avoid path morphing unless source and target paths have compatible vertex
-  structure and direction.
-- For incompatible morphs, use masks, crossfades, staggered replacement, or
-  layer assembly instead.
+- 当精确排版很重要或字体可用性不确定时，将 SVG 文本转为路径。
+- 仅当播放器的文本插槽（text-slot）编辑能力是核心需求时，才保留可编辑文本。
+- 除非源路径与目标路径具有兼容的顶点结构和方向，否则避免使用路径变形（path morphing）。
+- 对于不兼容的变形需求，改用遮罩、交叉淡入淡出、错峰替换或图层拼装等方案。
 
-## Renderer Differences
+## 渲染器差异
 
-- Browser SVG, Skottie, and downstream web playback may disagree on
-  intersections, masks, gradients, strokes, and unsupported effects.
-- Verify in Skottie as the source of truth for this project.
-- For website export risk, prefer explicit fills, simple masks, local assets,
-  and fewer renderer-specific features.
+- 浏览器 SVG、Skottie 与下游 Web 播放器在交集、遮罩、渐变、描边及未支持的特效上可能存在渲染差异。
+- 以 Skottie 作为本项目的渲染基准进行校验。
+- 为降低网页端导出与播放风险，优先使用显式填充、简单遮罩、本地资源，并减少对特定渲染器特性的依赖。
 
-## Animation Strategy
+## 动画策略
 
-- For logos, separate mark, wordmark, accents, and background policy.
-- For icons, animate semantic parts rather than arbitrary path fragments.
-- For diagrams, preserve reading order and trace paths in the direction users
-  should understand them.
-- For generic SVGs, first identify what should move: path drawing, reveal masks,
-  layer assembly, color transition, or transform choreography.
-- Keep transparent output by default unless the user requests a full-frame
-  background.
+- 对于 Logo，应将图形标志、文字标识、装饰点缀与背景策略分离处理。
+- 对于图标，应围绕具有语义的部件制作动画，而非随意拆散路径片段。
+- 对于示意图，应保持阅读顺序，并顺着用户理解的方向描绘路径。
+- 对于通用 SVG，先明确运动主体：路径绘制、遮罩显现、图层拼装、色彩过渡还是变换编排。
+- 除非用户明确要求全画幅背景，否则默认输出透明背景。
 
-## Verification
+## 验收检查
 
-- Compare the settled Lottie frame against the source SVG at matching scale.
-- Check frame `0`, the main action frame, and the settled frame.
-- Look for holes filling incorrectly, clipped strokes, gradient jumps, masked
-  areas disappearing, and intersections rendering differently than the source.
+- 在相同缩放比例下，将 Lottie 最终静止帧与源 SVG 进行对比。
+- 重点检查第 `0` 帧、主动作帧和最终静止帧。
+- 排查镂空被错误填充、描边被裁剪、渐变跳变、遮罩区域消失以及交集渲染与源文件不一致等问题。

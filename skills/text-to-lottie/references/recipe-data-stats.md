@@ -1,104 +1,78 @@
-# Recipe: Data, Stats, And Charts
+# 配方：数据、统计与图表（Data, Stats, And Charts）
 
-Use for KPI cards, stat reveals, big-number scenes, pitch-slide charts,
-dashboard metrics, progress/goal cards, social-proof rows, data-derived
-textures, and simple chart animations.
+适用于 KPI 卡片、统计数据揭示、大数字场景、融资/演讲 PPT 图表、仪表盘指标、进度/目标卡片、社会认同数据行、数据衍生纹理以及简洁图表动效。
 
-## User-Language Aliases
+## 用户常见表达
 
-- "animate these KPIs", "stat card", "big number reveal", "metric animation"
-- "pitch chart", "growth chart", "bar chart", "line chart", "data slide"
-- "dashboard metric", "progress card", "results row", "social proof"
+- “给这些 KPI 加动效”、“数据统计卡片”、“大数字揭示”、“指标动画”
+- “演讲图表”、“增长曲线”、“柱状图”、“折线图”、“数据页”
+- “仪表盘指标”、“进度卡片”、“成果展示行”、“社会认同/客户数据”
 
-## Defaults
+## 默认规则
 
-- Choose one data archetype before authoring. Do not improvise a layout for a
-  number.
-- The headline should state the insight; the chart or figure confirms it.
-- Use one semantic accent against neutral, two values of one hue, or one
-  saturated hue per card.
-- Default to borderless figures in negative space, or even self-contained cards.
-  Do not wrap a stat triad in an extra outer framing card or border unless the
-  user asks. Use exactly one surface tone; never stack two near-black or
-  near-white tints. If columns need separation, use one hairline of one color
-  between equal columns only, and prefer whitespace first.
-- Count up figures with baked keyframes and tabular numerals unless the prompt
-  asks for static text.
-- Use slotted background for full-frame data scenes; transparent only when the
-  user asks for overlay/asset output.
+- 制作前先选定一种数据原型，不要为单个数字临时拼凑版式。
+- 标题应直接点明核心洞察，图表或数字用于佐证该洞察。
+- 配色遵循克制原则：中性色配单一语义强调色、单一色相的双明度阶梯，或每张卡片使用一种高饱和色相。
+- 默认采用负空间中的无边框数字排版，或均衡独立的卡片。除非用户要求，否则不要在三联统计卡片外再套一层外框卡片或边框。表面底色只用一种色调，切勿叠放两个接近纯黑或接近纯白的底色块。若分栏需要分隔，仅在等宽分栏之间使用一条单色细线，且优先用留白区隔。
+- 除非提示词要求静态文字，否则数字应使用烘焙关键帧与等宽数字实现递增动画。
+- 全画面数据场景使用带插槽的背景；仅在用户要求叠加层/透明素材输出时使用透明背景。
 
-## Archetype Picker
+## 数据原型选择
 
-- Hero figure: one emotional metric, extreme figure-to-label contrast.
-- KPI grid or stat-card triad: several parallel proofs using one repeated
-  template.
-- Results rows: hairline label/value rows for credible outcomes.
-- Comparison chart: one accent-vs-neutral bar, line, strip, or scale graphic.
-- Progress/goal card: actual vs target, goal line, weekly bars, or ring nesting.
-- Dashboard metric mock: one hero metric, one chart, and light supporting state.
-- Social proof: outcome-tied logo/name row, metric, and attribution.
-- Data-derived texture: heat map, mosaic, or dot/ring field where the pattern
-  is data, not decoration.
+- 核心大数字（Hero figure）：单个强感染力指标，数字与标签形成强烈尺寸对比。
+- KPI 网格或三联统计卡（KPI grid / stat-card triad）：多组并行佐证，复用统一模板。
+- 成果列表行（Results rows）：以细线分隔的“标签/数值”行，呈现可信的业务成果。
+- 对比图表（Comparison chart）：单一强调色对比中性色的柱状图、折线图、条形带或比例标尺。
+- 进度/目标卡片（Progress/goal card）：实际值对比目标值、目标基准线、周度柱状图或嵌套圆环。
+- 仪表盘指标模型（Dashboard metric mock）：一个核心指标、一张图表外加轻量辅助状态信息。
+- 社会认同（Social proof）：与业务成果绑定的 Logo/名称行、关键指标与来源署名。
+- 数据衍生纹理（Data-derived texture）：热力图、马赛克或点阵/圆环场，图案本身即真实数据而非纯装饰。
 
-## Timing And Easing
+## 时间与缓动
 
-- Compact stat card: 60-120 frames.
-- Multi-card/grid/chart reveal: 120-210 frames.
-- Use calm ease-out and no bounce for finance, research, enterprise, and serious
-  data.
-- Small pops are acceptable for badges, consumer/wellness warmth, or bold social
-  panels.
-- Support text arrives after the figure or geometry resolves.
+- 紧凑型统计卡片：60-120 帧。
+- 多卡片/网格/图表揭示：120-210 帧。
+- 金融、研究、企业级及严肃数据使用沉稳缓出（ease-out），不要加回弹。
+- 徽章、消费级/健康类温暖风格或高冲击力社交卡片可适度使用轻微弹出感。
+- 辅助说明文字在核心数字或图表几何形态落位后再呈现。
 
-## Construction Notes
+## 构建要点
 
-- Bake counters and odometer rolls. Do not rely on live expressions in Skottie.
-- Use tabular or fixed-width numeral shapes so digits do not jitter.
-- Sync counts to geometry: line reaches point, bar reaches height, segment
-  reaches width, or ring reaches target.
-- Direct-label values on points, bars, cards, rows, or panels. Avoid axis
-  decoding when the scene is short.
-- Use trim paths for lines, hairlines, axes, callout arrows, rules, and flows.
-- Use masks or clip reveals for rounded bars/cards so radii do not distort.
-- Use slots for insight/headline text, key values, accent color, background
-  color, and optional chart colors when useful.
-- Placeholder third-party logos, compliance marks, or headshots unless the user
-  supplied rights-safe assets.
+- 将计数器和里程表滚动效果全部烘焙为关键帧，不要在 Skottie 中依赖实时表达式。
+- 使用等宽数字（tabular numerals）或固定宽度的数字形状，防止递增过程中数字左右抖动。
+- 让数字递增与几何图形同步：折线抵达数据点、柱体涨到目标高度、进度段拉到目标宽度、圆环闭合至目标比例。
+- 在数据点、柱体、卡片、列表行或面板上直接标注数值；短时动效尽量避免让观众通过坐标轴或图例二次换算。
+- 折线、细线、坐标轴、指示箭头、标尺和流向线使用修剪路径（trim paths）。
+- 圆角柱体/卡片使用遮罩或裁切揭示，避免直接缩放导致圆角变形拉伸。
+- 视需要为洞察/主标题文案、核心数值、强调色、背景色及可选图表配色暴露插槽。
+- 除非用户提供了具备版权许可的素材，否则第三方 Logo、合规认证标识或人物头像应使用占位图形。
 
-## Common Failure Modes
+## 常见失败模式
 
-- Title names the topic but not the insight.
-- Static number appears with a fade instead of a count-up.
-- Values require axis/legend decoding.
-- Rainbow chart color decorates instead of teaching.
-- Too many metrics compete in one beat.
-- Serious data uses bouncy or theatrical motion.
-- An unnecessary outer framing card or border wraps the stat group when
-  whitespace and alignment would carry it.
-- Multiple dividers use slightly different colors or weights (for example a title
-  underline plus column rules that do not match).
-- Two stacked near-black or near-white tints read as a muddy box instead of one
-  clean surface.
-- Dashboard mock looks dense but the state is incoherent.
-- Rounded bars/cards stretch because they were scaled instead of revealed.
-- Label and value in a row share a baseline, so the smaller label sinks below the
-  larger value instead of reading as one aligned row.
-- Label/figure spacing or row spacing is eyeballed, so the vertical rhythm looks
-  uneven.
+- 标题只写了主题名称，没有给出核心洞察。
+- 数字只是静态淡入，没有数字递增动画。
+- 数值必须对照坐标轴/图例才能读懂。
+- 彩虹般杂乱的图表配色沦为装饰，未能辅助理解。
+- 单个节拍内塞入过多互相竞争的指标。
+- 严肃数据使用了弹跳或过于戏剧化的动效。
+- 本可用留白和对齐撑起的统计组合，却多此一举包了一层外框卡片或边框。
+- 多条分隔线颜色或粗细不统一（例如标题下划线与分栏竖线不一致）。
+- 两个接近纯黑或纯白的底色块叠加，看起来像灰蒙蒙的脏盒子而非干净表面。
+- 仪表盘模型看似信息密集，但各状态之间缺乏逻辑自洽。
+- 圆角柱体/卡片因直接缩放而非遮罩揭示导致圆角拉伸变形。
+- 同一行中的标签与数值共用文字基线，导致小号标签视觉上沉在大号数值下方，不像对齐的同一行。
+- 标签与数字间距或行间距仅靠肉眼估测，导致纵向节奏参差不齐。
 
-## Acceptance Checks
+## 验收检查
 
-- The data archetype matches the metric's job.
-- The headline states the point and the data confirms it.
-- Figures are direct-labeled, counted up, and readable.
-- Label and value in each row are cap-center aligned and optically centered in the
-  pill, card, or row, and the value stays centered through the count-up.
-- Stacked label/figure spacing and row-to-row spacing follow a consistent rhythm.
-- Chart geometry and numeric labels resolve together.
-- Palette uses semantic color, not decorative color.
-- No outer framing card or border unless it does a job whitespace cannot; any
-  dividers are a single hairline and one color between equal columns; exactly one
-  surface tone is used; hierarchy still reads with all chrome removed.
-- Final frame works as a clear still data slide.
-- Motion adds comprehension and does not overdramatize serious data.
-- Counters, masks, trim paths, and rounded reveals are Skottie-safe.
+- 所选数据原型契合该指标的表达任务。
+- 标题明确抛出观点，数据清晰印证该观点。
+- 数值采用直接标注、具备递增动画且全程可读。
+- 每行中的标签与数值按大写字母中线（cap-center）对齐，并在胶囊、卡片或行内视觉居中，且数值在递增过程中保持居中不偏移。
+- 纵向堆叠的标签/数值间距以及行间间距保持一致的视觉节奏。
+- 图表几何图形与数字标签同步完成落位。
+- 配色遵循语义色彩原则，而非无意义装饰色。
+- 除非留白无法替代，否则不加外框卡片或边框；所有分隔线仅为等宽栏间的单色细线；仅使用一种表面底色；即使去掉所有装饰框线，信息层级依然清晰可读。
+- 终帧可直接作为一张清晰的数据静帧幻灯片使用。
+- 动效有助于理解数据，未对严肃数据过度戏剧化渲染。
+- 计数器、遮罩、修剪路径和圆角揭示均满足 Skottie 渲染安全要求。

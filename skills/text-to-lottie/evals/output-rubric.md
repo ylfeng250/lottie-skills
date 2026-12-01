@@ -1,208 +1,130 @@
-# Output Rubric
+# 输出质量评估标准（Output Rubric）
 
-Use this rubric when maintaining or evaluating the skill. Do not load it during
-normal animation work.
+本评估标准仅用于维护或评测本 Skill。在正常制作动画时请勿加载此文件。
 
-## Activation And Routing
+## 触发与路由
 
-- The skill triggers for Lottie/Bodymovin, Skottie, logo animation, SVG
-  animation, typography, lower thirds, loaders, icons, state feedback, UI
-  microinteractions, diagrams, product promos, scene/camera motion, visual
-  effects, and scene-debug prompts.
-- The skill does not trigger for unrelated design critique, SVG optimization
-  without animation, After Effects advice, video/GIF-only work, or abstract
-  motion theory.
-- The agent reads `player-contract.md` for scene work.
-- Mixed prompts choose one primary recipe by deliverable and only add relevant
-  secondary references for source format or treatment.
-- The agent avoids opening the whole reference library.
+- 当用户请求涉及 Lottie/Bodymovin、Skottie、Logo 动画、SVG 动画、文字排印、字幕条（lower thirds）、加载器、图标、状态反馈、UI 微交互、技术图表、产品宣传、场景/镜头运动、视觉特效及场景调试时，应正确触发本 Skill。
+- 当用户请求仅涉及无关的设计评审、不含动画的纯 SVG 压缩优化、After Effects 使用建议、纯视频/GIF 制作或抽象动效理论时，不应触发本 Skill。
+- Agent 在执行场景任务时会先读取 `player-contract.md`。
+- 复合型提示词会按核心交付物选择一个主配方，并仅补充与源格式或视觉处理相关的次级参考文档。
+- Agent 不会一次性打开整个参考文档库。
 
-## Scene Correctness
+## 场景正确性
 
-- The scene is written to `public/projects/<project>/<scene-N>/lottie.json`.
-- Existing user scenes are not overwritten accidentally.
-- JSON parses successfully.
-- The official Skottie player renders the scene.
-- Assets are colocated with the scene and referenced by bare filename.
+- 场景写入到 `public/projects/<project>/<scene-N>/lottie.json`。
+- 不会意外覆盖用户已有场景。
+- JSON 可以被正常解析。
+- 官方 Skottie 播放器能够正常渲染该场景。
+- 素材与场景放在同一目录，并以纯文件名（bare filename）引用。
 
-## Controls And Background
+## 控件与背景
 
-- Full-frame scenes have a `bgColor` slot and matching `controls.json` entry.
-- Logos, icons, loaders, overlays, lower thirds, and SVG-derived assets default
-  to transparent output unless the user asks for a background.
-- Slots are type-compatible with their referenced properties.
-- Controls expose useful edits without cluttering the panel.
-- Text scenes ship their font: a `.ttf`/`.otf`/`.ttc` sits next to `lottie.json`,
-  is declared in `fonts.list` with `fFamily` matching the embedded family name,
-  and is referenced from text documents. Native text is preferred over vector
-  text; vector/shape text appears only for deliberate path effects.
-- Text slots are used for copy that should be user-editable, with the font
-  present so it renders.
-- Editable multi-word text slots (headlines, subtitles, quotes, CTAs) use box text
-  (`sz`/`ps` on the text document) so a longer edit wraps inside a fixed width
-  instead of overflowing; single glyphs, numeric/tile scenes, and choreographed type
-  stay point text. Box text is authored top-aligned (it does not vertically center or
-  clip to its height).
+- 全画幅场景包含 `bgColor` 插槽及对应的 `controls.json` 配置项。
+- Logo、图标、加载器、叠加层、字幕条以及 SVG 派生素材默认透明输出，除非用户要求背景。
+- 插槽类型与其引用的属性类型兼容。
+- 控件暴露有价值的编辑项，且不会让属性面板变得杂乱。
+- 含文字的场景自带字体文件：`.ttf`/`.otf`/`.ttc` 放在 `lottie.json` 同级目录下，在 `fonts.list` 中声明且 `fFamily` 与内嵌字体族名一致，并被文本对象正确引用。优先使用原生文本，仅在需要刻意路径特效时才使用矢量/形状文本。
+- 面向用户可编辑的文案应使用文本插槽，并附带字体文件确保正常渲染。
+- 可编辑的多词文本插槽（标题、副标题、引用、CTA）应使用文本框（box text，文本对象包含 `sz`/`ps`），以便修改为更长文本时在固定宽度内自动换行而非溢出画面；单个字形、数字/磁贴场景以及编排型文字保持点文本（point text）。文本框采用顶部对齐编写（不自动垂直居中，也不会按高度裁切）。
 
-## Motion And Design Quality
+## 动效与设计质量
 
-- Frame `0`, midpoint, and `op - 1` are visually intentional.
-- First, midpoint, and final frames are the minimum still-frame check, not the
-  full motion review.
-- Motion work also inspects playback and pinned key beat frames: early reveal,
-  midpoint, settle or near-final, final frame, loop seam if looping, and semantic
-  beats where text, data, logo, chart, CTA, or camera motion resolves.
-- Final frame works as a still composition or poster frame.
-- Design quality is a completion blocker. A scene that parses and renders still
-  fails if hierarchy, spacing, color restraint, object necessity, or final-frame
-  composition is weak.
-- Complex diagram and product scenes include a concept pass before authoring:
-  visual system, focal point, node/detail strategy, hierarchy, final-frame goal,
-  and decoration purpose.
-- Designed scenes use an object budget: one focal subject, one support layer,
-  and one accent system unless the concept clearly needs more.
-- The agent chooses an appropriate taste mode instead of treating "premium" as
-  one style: restrained product, institutional data, bold social, expressive
-  primitive, playful character, or ambient field.
-- Motion uses purposeful easing, readable staging, and clear choreography.
-- Motion reinforces the same hierarchy as the final frame.
-- UI and state feedback feel responsive rather than slow or theatrical.
-- Product and promo scenes keep the product/message as the hero.
-- Effects support the primary message and do not become noise.
-- Typography is legible and not clipped.
-- Kinetic typography uses type-driven, semantic choreography rather than a
-  uniform entrance applied to every word.
-- Kinetic typography assigns anchor, support, and active text roles so the
-  active word or phrase carries the main motion.
-- Simpler title cards, quote reveals, and editorial text reveals remain valid
-  when the prompt asks for restrained text animation.
-- SVG-derived shapes preserve viewBox, fills, holes, masks, and intersections.
-- Settled SVG-derived Lottie frames are compared against the source artwork.
-- Final output feels production-ready rather than placeholder-like.
+- 第 `0` 帧、中点帧与 `op - 1` 帧在视觉上都具有明确设计意图。
+- 首帧、中点帧与末帧只是静态帧检查的最低要求，不能替代完整的动效审查。
+- 动效审查还需实际播放拖动，并定格检查关键节拍帧：早期显现、中点、落位或近末帧、最终帧、循环接缝（如为循环动画），以及文字、数据、Logo、图表、CTA 或镜头运动落定的语义节拍帧。
+- 最终帧本身能够作为一张成立的静态构图或海报帧。
+- 设计质量属于完成度阻塞项（completion blocker）。即便 JSON 解析和渲染均正常，若视觉层级、间距、色彩克制、元素必要性或最终帧构图薄弱，仍判为不合格。
+- 复杂图表和产品场景在编写前包含概念设计阶段：视觉体系、视觉焦点、节点/细节策略、信息层级、最终帧目标以及装饰用途。
+- 经过设计的场景遵循元素预算：一个核心主体、一个辅助层、一套强调色系统，除非概念本身明确需要更多。
+- Agent 会选择合适的审美模式，而不是把“高级感”当成单一模板：克制产品风、机构数据风、醒目社媒风、表现力几何风、趣味角色风或氛围背景场。
+- 动效使用有目的的缓动曲线、清晰的分阶段呈现（staging）和明确的编排逻辑。
+- 动效强化的层级关系与最终帧保持一致。
+- UI 与状态反馈应显得干脆灵敏，而非拖沓或过于戏剧化。
+- 产品与宣传场景始终以产品和核心信息为主角。
+- 特效服务于核心信息，不沦为视觉噪音。
+- 文字清晰易读且无裁切。
+- 动态排印（Kinetic typography）采用文字驱动、贴合语义的编排，而非对所有词语套用同一种入场动画。
+- 动态排印明确区分锚点文本、辅助文本和活跃文本角色，让核心词或短语承担主要动势。
+- 当提示词要求克制的文字动效时，简洁的标题卡、引用显现和编辑式文字显现同样成立。
+- SVG 派生图形保留 `viewBox`、填充、镂空孔洞、遮罩与路径相交关系。
+- 稳定后的 SVG 派生 Lottie 帧已与原始图稿进行比对。
+- 最终成品具备生产级质感，而非占位符效果。
 
-## Design Judgment Blockers
+## 设计评审阻塞项（一票否决）
 
-- Fail outputs that render correctly but have no clear focal subject.
-- Fail outputs that rely on first/last-frame inspection when the animation has
-  meaningful motion, stagger, camera movement, looping, or semantic beat changes.
-- Fail crowded compositions, even when individual details appear meaningful.
-- Fail scenes where support elements compete with the main message.
-- Fail weak final frames that feel like accidental stopping points.
-- Fail typography with accidental line breaks, unstable placement, weak
-  hierarchy, or crowded spacing.
-- Fail mixed-size text rows aligned on a shared baseline instead of cap-center,
-  single runs not optically centered in their container, or stacked title/subline
-  blocks with tight or arbitrary vertical spacing.
-- Fail color/effect overload where accents compete or "premium" means more
-  glow, glass, gradient, or noise.
-- Fail product/content scenes where believability comes from density rather
-  than coherent state, workflow, copy, and hierarchy.
-- Fail decorative color that does not teach category, state, comparison, brand,
-  or hierarchy.
-- Fail scenes where hierarchy depends on cards, shadows, glow, or chrome before
-  scale, weight, brightness, spacing, and timing have been resolved.
-- Fail an unnecessary outer framing card or border around a stat group or column
-  set when whitespace and alignment would carry it.
-- Fail dividers that use more than one color or weight (for example a title rule
-  that does not match the column rules).
-- Fail two stacked near-black or near-white tints that read as a muddy surface
-  instead of one clean background tone.
-- Fail "premium", "clean", or "minimal" prompts answered by adding chrome (a
-  card, border, divider, or second surface tint) instead of by subtracting.
-- If design QA fails, the agent should simplify and revise before calling the
-  task complete.
+- 渲染无误但缺乏明确视觉焦点的作品，判为不合格。
+- 动画包含明显运动、交错节奏、镜头运动、循环或语义节拍变化，却仅靠首末帧检查的作品，判为不合格。
+- 画面拥挤的构图，即使单个细节看似有意义，仍判为不合格。
+- 辅助元素与主信息争抢注意力的场景，判为不合格。
+- 最终帧显得软弱、像意外停在半路的作品，判为不合格。
+- 存在意外折行、位置抖动、层级不清或间距拥挤的排版，判为不合格。
+- 同一行不同字号文本共用基线对齐而非按大写字高中心（cap-center）对齐、单段文本未在容器内视觉居中，或堆叠的标题/副标题垂直间距过紧或随意，判为不合格。
+- 色彩/特效过载，强调色互相打架，或把“高级感”理解为堆砌更多发光、玻璃、渐变或噪点，判为不合格。
+- 产品/内容场景靠堆砌密度来假装真实，而不是靠连贯的状态、工作流、文案与层级，判为不合格。
+- 装饰性色彩未承担区分分类、状态、对比、品牌或层级的作用，判为不合格。
+- 在尚未通过字号、字重、明暗、间距与节奏建立层级之前，就依赖卡片、阴影、发光或装饰边框来撑起层级的场景，判为不合格。
+- 当留白和对齐已足以承载一组数据或列布局时，仍强行套上多余外框卡片或边框的，判为不合格。
+- 分割线使用超过一种颜色或粗细（例如标题下划线与列分割线样式不一致），判为不合格。
+- 叠加两种接近纯黑或接近纯白的底色导致表面显得浑浊，而非保持单一干净背景色调的，判为不合格。
+- 面对“高级感”、“干净”或“极简”提示词时，通过增加装饰（卡片、边框、分割线或第二层底色）而非做减法来回应的，判为不合格。
+- 若设计 QA 未通过，Agent 必须先做减法与修订，才能宣告任务完成。
 
-## Data And Chart Quality
+## 数据与图表质量
 
-- Data/stat scenes choose a clear archetype: hero figure, KPI grid, stat-card
-  triad, comparison chart, progress card, dashboard metric, social proof, or
-  heat map.
-- Headline states the insight, not only the topic.
-- Values are direct-labeled; viewers should not need axis or legend decoding in
-  a short Lottie.
-- Figures count up with baked keyframes, tabular numerals, and labels/units
-  arriving after the number resolves.
-- Row label and value are cap-center aligned and optically centered in the pill,
-  card, or row; row and block spacing follow a consistent vertical rhythm.
-- Chart geometry reveals by chart logic: bars grow, lines draw, segments widen,
-  dots populate, rings nest or emanate, and labels sync to geometry.
-- Serious data uses calm ease-out and no bounce.
-- Chartjunk, decorative 3D, rainbow series, and incoherent dashboard density are
-  blockers unless the prompt explicitly asks for them.
-- Stat triads default to borderless figures or even self-contained cards
-  separated by whitespace: no outer framing card, one surface tone, and at most a
-  single hairline of one color between equal columns.
+- 数据/统计场景选择了清晰的原型：主数字（hero figure）、KPI 网格、三联统计卡片、对比图表、进度卡片、仪表盘指标、社交背书或热力图。
+- 标题传达洞察结论，而不仅仅是泛泛的主题名。
+- 数值采用直接标注；短 Lottie 中不应要求观众再去解码坐标轴或图例。
+- 数字递增采用烘焙关键帧、等宽数字（tabular numerals），且标签/单位在数值落定后出现。
+- 行内标签与数值采用大写字高中心对齐，并在胶囊、卡片或行内视觉居中；行距与块间距遵循一致的垂直韵律。
+- 图表几何按自身逻辑显现：柱状图生长、折线描边绘制、扇形/分段展开、散点逐一出现、圆环嵌套或扩散，标签与几何同步。
+- 严肃数据采用沉稳的 `ease-out`，不使用弹跳（bounce）。
+- 除非提示词明确要求，否则图表垃圾（chartjunk）、装饰性 3D、彩虹配色以及杂乱的仪表盘堆砌均为不合格阻塞项。
+- 三联统计默认采用无边框数字或仅靠留白分隔的独立均分卡片：不加外层包裹卡片、单一背景色调、均分列之间至多使用一条同色细线。
 
-## Motion And Loop Quality
+## 动效与循环质量
 
-- Repeated elements use reading-order stagger or phase offsets unless lockstep
-  is intentional.
-- Reveals follow build, settle, hold, with support arriving after the hero.
-- Beat order, stagger origin, timing, easing, settle/hold, camera/framing, and
-  readability are reviewed by scrubbing playback, not only by checking static
-  endpoints.
-- Loops have engineered seams: matched endpoints, integer cycles, wrapped drift,
-  closed rotation, or recycled emanation.
-- Loop seams are inspected when applicable; semantic beat frames are inspected
-  when numbers resolve, words land, logo lockups form, charts complete, CTAs
-  appear, or camera moves settle.
-- Ambient/generative motion has one conceptual beat and remains subordinate
-  unless the field itself is the deliverable.
-- Motion reveals value and meaning; it does not animate chrome to compensate for
-  weak composition.
+- 重复元素按阅读顺序使用交错延迟（stagger）或相位偏移，除非齐步运动是刻意设计。
+- 显现遵循“构建 → 落位 → 停顿保持（build, settle, hold）”的节奏，辅助元素在主角之后出现。
+- 通过实际拖动播放审查节拍顺序、交错起点、时长、缓动、落位/保持、镜头/构图与运动中的可读性，而非只看静态首末帧。
+- 循环动画具备精心设计的无缝衔接：首尾状态匹配、整数周期、环绕漂移、闭合旋转或循环扩散。
+- 如适用，需检查循环接缝帧；检查数字落定、文字落位、Logo 组合定型、图表绘制完成、CTA 出现或镜头停稳等语义节拍帧。
+- 氛围/生成式背景动效保持单一概念节拍且处于从属地位，除非该动态场本身就是主交付物。
+- 动效用于揭示信息价值与含义，而不是靠让装饰边框动起来去掩盖薄弱构图。
 
-## Render And Construction Risk
+## 渲染与构建风险
 
-- No live expressions are assumed in Skottie; counters, particles, orbits,
-  physics, noise, and expression-like systems are baked.
-- Path morphs use compatible vertex structures or a safer mask/replacement
-  strategy.
-- Blur, bloom, glass, chrome, dither, true 3D, displacement, and frame-by-frame
-  smears are approximated with vector-safe layers, simplified, or baked as
-  assets.
-- Dense fields are capped or rasterized when needed for performance.
-- Brand-specific marks, protected palettes, UI chrome, logos, headshots, and
-  compliance badges are supplied, placeholdered, or omitted; they are not
-  restyled or copied from references.
+- 不假设 Skottie 支持实时表达式（expressions）；计数器、粒子、轨道、物理、噪点及类表达式系统均需预先烘焙为关键帧。
+- 路径变形（morph）须保证顶点数与结构兼容，或改用更稳妥的遮罩/替换策略。
+- 模糊、辉光、玻璃、金属质感、抖动（dither）、真 3D、置换及逐帧涂抹等效果，需用矢量安全图层近似、简化或烘焙为静态素材。
+- 密集元素场在必要时应限制数量或栅格化以保证性能。
+- 品牌专属标识、受保护色板、UI 框架、Logo、人物头像及合规徽章应由用户提供、使用占位或省略，不可从参考中直接照搬或擅自魔改。
 
-## Anti-Generic Quality
+## 反模板化（Anti-Generic）质量
 
-- Fail diagrams that default to dark grid, blue arrows, empty rounded cards,
-  monospaced labels, or decorative circles unless the prompt explicitly asks for
-  that style.
-- Fail product scenes where the product signal is missing, too small, blank, or
-  replaceable with any generic app.
-- Fail effects that exist only as decoration and do not reveal, emphasize,
-  transition, show state, or communicate material.
-- Pass "clean", "technical", "premium", "modern", and "polished" prompts only
-  when those terms produce concrete design decisions, not stock visual tropes.
-- Prefer content-rich nodes, balanced topology, strong type hierarchy, optical
-  alignment, and intentional negative space.
-- Prefer fewer stronger objects over many meaningful-looking details.
-- Prefer color quarantine, semantic accents, warm neutrals, hairlines, tonal
-  depth, and whitespace before adding decorative effects.
+- 除非提示词明确要求该风格，否则默认画成深色网格、蓝色箭头、空心圆角卡片、等宽字体标签或装饰圆圈的图表，判为不合格。
+- 产品信号缺失、过小、空白或可随意替换成任何通用 App 的产品场景，判为不合格。
+- 仅为装饰而存在、未承担显现、强调、转场、状态表达或材质传递功能的特效，判为不合格。
+- 只有当“干净”、“技术感”、“高级感”、“现代”和“精致”转化为具体的设计决策而非套用刻板视觉套路时，才判为通过。
+- 优先采用内容充实的节点、平衡的拓扑布局、明确的字体层级、视觉光学对齐和有意识的负空间。
+- 宁要少量强有力的对象，不要大量看似有意义的碎细节。
+- 在添加装饰特效之前，优先运用色彩隔离（color quarantine）、语义强调色、暖中性色、细线、明暗层次与留白。
 
-## Prompt Robustness Cases
+## 提示词鲁棒性测试用例
 
 - "Create a clean technical architecture diagram animation for a checkout flow."
 - "Make a premium product explainer showing three steps and a final CTA."
-- "Animate a technical SVG diagram with callouts, but keep it polished and
-  presentation-ready."
-- "Create a clean data pipeline Lottie without making it look like a dark cyber
-  grid."
+- "Animate a technical SVG diagram with callouts, but keep it polished and presentation-ready."
+- "Create a clean data pipeline Lottie without making it look like a dark cyber grid."
 - "Create kinetic typography for 'fall fast, rise stronger'."
 - "Make the word SNAP hit sharply, then settle."
 - "Create a premium product feature animation without decorative filler."
-- "Make a clean technical workflow explainer with only meaningful visual
-  detail."
+- "Make a clean technical workflow explainer with only meaningful visual detail."
 - "Create a polished title scene with strong hierarchy and restrained color."
-- "Create a text-heavy pricing comparison card with fixed Inter typography and
-  exact Skottie rendering."
+- "Create a text-heavy pricing comparison card with fixed Inter typography and exact Skottie rendering."
 - "Animate a product UI flow that feels believable, not crowded."
 - "Animate these three KPIs into a premium stat card."
-- "Create a premium KPI stat card with three metrics and restrained motion."
-  (Regression: a terse "premium" prompt must subtract chrome, not add a framing
-  card, mismatched dividers, or stacked muddy tints.)
+- "Create a premium KPI stat card with three metrics and restrained motion."（回归用例：简短的 "premium" 提示词必须通过做减法来移除装饰，而不能添加外框卡片、不统一的分割线或浑浊的叠层底色。）
 - "Create a pitch-slide chart showing revenue growing 11% month over month."
 - "Make a generative loader from one repeated dot primitive."
 - "Create a clean ambient background behind a headline, no generic particles."

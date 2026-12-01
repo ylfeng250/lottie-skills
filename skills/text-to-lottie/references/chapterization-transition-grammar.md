@@ -1,132 +1,93 @@
-# Chapterization And Transition Grammar
+# 章节化与转场语法（Chapterization And Transition Grammar）
 
-Use this when a prompt is dense or naturally multi-part. It decides whether to
-split into chapters, what each chapter does, and how to move between them.
-Easing anchors (see `motion-taste.md` → "Easing Anchors") are supporting tools
-here, not the transition itself.
+当需求信息密度高或天然包含多个段落时，请使用本参考文档。它用于决定是否需要拆分为多个章节、每个章节承担何种职责，以及章节之间如何衔接转场。缓动锚点（见 `motion-taste.md` → “缓动锚点”）在这里仅作为辅助工具，而非转场本身。
 
-## When To Chapter
+## 何时需要分章
 
-Split into chapters when the prompt carries more than one idea: long text,
-multiple claims, feature list, multiple stats, timeline, before/after,
-problem/solution, quote+proof, setup/payoff, product walkthrough, recap/social
-story, or multi-language / repeating content variations. One readable idea per
-chapter.
+当需求承载不止一个核心观点时，应拆分为多个章节：长文本、多条主张、功能列表、多项统计数据、时间轴、前后对比、痛点/方案、引语+佐证、铺垫/反转、产品导览、回顾/社媒故事，以及多语言或重复内容变体。原则是：**每个章节只讲清一个可读观点**。
 
-## When Not To Chapter
+## 何时不应分章
 
-Keep one beat for a single logo lockup, one CTA, one icon animation, one simple
-stat card, one UI microinteraction, a legal/read-critical block, or a calm hero
-moment whose final settle is the payoff. Let it land and settle.
+以下场景应保持单个节拍，让画面完整落定：单个 Logo 落版、单个 CTA、单个图标动画、单张简洁统计卡片、单个 UI 微交互、法务/强阅读条款块，或以最终落定作为核心看点的沉稳主视觉时刻。
 
-## Chapter Roles
+## 章节角色
 
-Give each chapter one readable job: hook, setup, claim, proof, contrast, detail,
-payoff, CTA / final lockup, or loop bridge.
+为每个章节分配一个清晰可读的职责：钩子（hook）、铺垫（setup）、主张（claim）、佐证（proof）、对比（contrast）、细节（detail）、揭晓/回扣（payoff）、CTA / 最终落版（final lockup）或循环桥接（loop bridge）。
 
-## Split By Meaning, Not Length
+## 按语义拆分，而非按字数硬切
 
-Rewrite long text into short authored beats or reveal it progressively. Never
-place a paragraph at once, and do not just chop it into smaller paragraph blocks.
-Each chapter carries one idea.
+将长文本改写为精炼的编排节拍，或采用渐进式揭示。切勿把一整段话一次性堆上屏幕，也不要机械地把长段落切成几块小段落。每个章节只承载一个独立观点。
 
-## Structure Modes
+## 结构模式
 
-- Repeated armature: same layout and motion path, content changes. Best for
-  lists, stats, languages, recaps, supercuts.
-- Evolving story layout: objects/text carry into new positions and the
-  composition changes across chapters. Best for product walkthroughs, explainers,
-  process, setup/payoff, and narrative motion.
+- 重复骨架（Repeated armature）：保持相同的版式与运动轨迹，仅替换内容。最适合列表、统计数据、多语言版本、年度回顾与快剪混剪（supercut）。
+- 演进式叙事版式（Evolving story layout）：物体或文字顺势延续到新位置，构图随章节推进自然演变。最适合产品导览、原理解说、流程演示、铺垫/反转以及叙事型动效。
 
-## Readable Window
+## 可读窗口（Readable Window）
 
-Each chapter's main message gets a coast, hold, or stable moment before the seam.
-Fast transitions are fine, but never at the cost of the read.
+每个章节的核心信息在进入转场接缝前，都必须获得一段滑行（coast）、停顿（hold）或稳定阅读时间。转场可以干脆迅捷，但绝不能以牺牲可读性为代价。
 
-## Transition Grammar (pick one per seam)
+## 转场语法（每处接缝只选一种）
 
-- hard cut on action: cut while the focal motion is still moving.
-- jump cut: hard cut with matched direction/velocity across the seam.
-- motion-masked swap: outgoing motion becomes the next beat's reveal/mask.
-- continuous carry: an object/text travels into its next location across chapters.
-- occlusion wipe: a large shape covers frame, then reveals the next chapter.
-- hold/settle cut: only when the beat must land clearly first.
-- loop reset: when the cadence intentionally repeats.
+- 动作硬切（hard cut on action）：在焦点主体仍在运动过程中直接切镜。
+- 跳切（jump cut）：在接缝两侧保持方向与速度匹配的硬切。
+- 运动遮罩切换（motion-masked swap）：用离场元素的运动（或其轨迹形状）作为下一节拍的揭示遮罩。
+- 连续承接（continuous carry）：某个物体或文字跨越章节持续移动到下一个位置。
+- 遮挡擦除（occlusion wipe）：由大型色块/图形完全覆盖画幅，随即移开揭示下一章节。
+- 停顿落定切（hold/settle cut）：仅当当前节拍必须先清晰落定并被读完时使用。
+- 循环复位（loop reset）：当整体节奏刻意重复循环时使用。
 
-## Choosing Transitions (message + tone)
+## 转场选型（结合信息与基调）
 
-- Energetic list/supercut/recap → repeated armature + hard cut / jump cut on motion.
-- Narrative / product walkthrough → continuous carry or motion-masked swap.
-- Contrast or palette/world change → occlusion wipe or hard cut.
-- Premium / stat / proof → restrained mask or hold/settle cut.
-- Read-critical → hold longer; never cut before it is understood.
-- Every seam needs a reason — preserve continuity, create contrast, reset rhythm,
-  or land a point. Do not vary transition types randomly.
+- 高能量列表 / 快剪混剪 / 回顾 → 重复骨架 + 动作硬切 / 跳切。
+- 叙事类 / 产品导览 → 连续承接或运动遮罩切换。
+- 强烈反差或配色/场景世界切换 → 遮挡擦除或硬切。
+- 高级克制 / 数据 / 佐证 → 克制遮罩或停顿落定切。
+- 强阅读内容 → 延长停顿，切勿在观众看懂前切走。
+- 每处接缝都必须有明确动机——保持连续性、制造反差、重置节奏或定格强调。切忌无理由地随机变换转场手法。
 
-## Seam Mechanics
+## 接缝机制（Seam Mechanics）
 
-A transition is chapter role + timing + direction + cut point + masking +
-easing — not easing alone; anchors only support it. Carry across seams: cut
-during motion for cut-on-action (never after a settle); match direction and
-perceived velocity across jump cuts; a readable coast/hold must precede any fast
-exit; and interrupted motion only reads as intentional under repeated rhythm (an
-armature of ~3–4+ beats), not as a one-off.
+转场是“章节角色 + 时序 + 方向 + 切点 + 遮罩 + 缓动”的组合，而非单一缓动曲线；缓动锚点只起支撑作用。跨接缝衔接要点：动作硬切必须在运动中途切镜（绝不能在落定后切）；跳切两侧需匹配运动方向与视觉速度；任何快速离场之前都必须先给足可读的滑行/停顿窗口；此外，被打断的运动只有在重复节奏（约 3–4 个及以上节拍组成的重复骨架）下才会显得有意图，单次孤立使用只会像播到一半卡断。
 
-Author cut-on-motion exits so the natural endpoint lives beyond the visible cut:
-the visible chapter is a window into a longer arc (e.g. it ends at frame 100 but
-the move would resolve toward ~120–140), and the seam interrupts the move while
-velocity is still active, often rising, before the motion settles. The core rule
-is active continuation, not necessarily acceleration: velocity may be rising
-(kinetic exit), steady (a constant pan), or already high and steady (a fast
-object pass) — what matters is it is not settled and would continue if the
-chapter were extended.
+制作运动中切镜的离场时，应让动作的自然终点落在可见切点之外：可见章节只是更长运动弧线中的一个窗口（例如画面在第 100 帧切走，但动作原本会延续到约 120–140 帧才停稳），接缝在速度依然活跃（往往仍在上升）且尚未落定时打断运动。核心规则在于**活跃的延续感**，而不一定非要加速：速度可以是持续上升（动能离场）、匀速稳定（恒速摇镜），或已处于高速匀速状态（快速掠过）——关键在于它尚未落定，只要延长章节它就会自然继续运动下去。
 
-| method | why the seam works | outgoing last frame | incoming first frame | anchors | switch when |
+| 方法 | 接缝成立原理 | 离场末帧 | 入场首帧 | 缓动锚点 | 何时改用其他方式 |
 |---|---|---|---|---|---|
-| hard cut on action | eye is mid-move, so motion continuity hides the content jump | focal element still moving (velocity active, often rising) toward a beyond-window/offscreen endpoint; not arriving at its final authored target on the cut frame | new content already in motion, compatible direction; no static hold | out `exit-accelerate`/`travel-cut`; in `entrance-sharp` | beat must be read at rest → hold/settle cut |
-| jump cut | as hard cut, but the match across the seam sells continuity | moving toward a beyond-window endpoint (velocity active, often rising); note direction + perceived speed; not arriving at the final target on the cut frame | enters same direction at similar speed; position may reset | out `exit-accelerate`/`travel-cut`; in `travel-balanced`/`entrance-sharp` | single beat / no rhythm → looks broken; use hold/settle or carry |
-| motion-masked swap | outgoing motion (or the shape it leaves) becomes the matte that reveals the next beat — no visible cut; the content change happens entirely while the mask hides it | the moving element fully covers the swap region / mask filled | next content already composed under the mask, revealed as it clears | `entrance-sharp` for the reveal; out `travel-balanced` | nothing shared to mask with → hard cut or occlusion wipe |
-| continuous carry | one persistent element travels between chapters; identity continuity, often no cut | carried element mid-travel toward its next position | same element, or clearly related element, continues from matching position/velocity or preserved motion logic (not a fresh unrelated entrance); surroundings may change | `travel-balanced`; `settle-soft` if it lands | chapters share no element / need a clean reset → hard cut or occlusion wipe |
-| occlusion wipe | a large shape covers the frame, hiding the swap, then uncovers the new chapter | covering shape fully occludes the frame (or swap region) | new chapter already fully composed behind the cover before it exits; revealed as the shape leaves | `entrance-sharp` for cover-on + reveal; `travel-balanced` for the sweep | want energy/continuity, not a full cover → hard cut or carry |
-| hold/settle cut | the beat fully lands and is read, then changes — clarity over pace (opposite of cut-on-motion: the move completes and holds before the seam) | motion settled; message readable and at rest (a hold of N frames) | clean start of the next beat (an entrance, not mid-motion) | `settle-soft` to land; `entrance-sharp` to start next | pace/energy matters more than the settle → hard cut on action |
-| loop reset | last frame matches first (position, color, velocity) so the wrap is invisible; or a deliberate visible reset beat | state equals the first frame's state (seamless), or a deliberate exit for a visible reset | identical to the loop start; perceived velocity continuous | match in/out velocity (often `travel-balanced`/linear); `exit-accelerate`+cut for a visible reset | one-shot, not a loop → normal ending (settle) |
+| 动作硬切（hard cut on action） | 视线正处于运动追踪中，运动连续性掩盖了内容跳变 | 焦点元素仍在朝窗口外/画外终点移动（速度活跃，常呈上升趋势）；切帧时未到达最终落点 | 新内容已处于运动中，方向兼容；无静止停顿 | 离场 `exit-accelerate`/`travel-cut`；入场 `entrance-sharp` | 节拍必须在静止状态被读完 → 改用停顿落定切 |
+| 跳切（jump cut） | 类似硬切，但接缝两侧的方向与速度匹配赋予了视觉连贯感 | 朝画外终点持续运动（速度活跃，常呈上升趋势）；注意记录方向与视觉速度；切帧时未到达最终落点 | 以相同方向和相近速度入画；位置可以重置 | 离场 `exit-accelerate`/`travel-cut`；入场 `travel-balanced`/`entrance-sharp` | 单节拍或缺乏重复节奏 → 会显得断裂出错；改用停顿落定切或连续承接 |
+| 运动遮罩切换（motion-masked swap） | 离场运动（或其留下的形状）直接充当揭示下一节拍的轨道遮罩——无可见切点，内容替换完全发生在遮罩遮挡期间 | 运动元素完全覆盖替换区域 / 遮罩填满 | 下一节拍内容已在遮罩下方构图就绪，随遮罩移开显现 | 揭示用 `entrance-sharp`；离场用 `travel-balanced` | 两侧缺乏可共用的遮罩载体 → 改用硬切或遮挡擦除 |
+| 连续承接（continuous carry） | 一个持续存在的元素在章节间平滑位移，靠主体身份维系连贯性，通常无需切镜 | 被承接元素正处于飞往下一位置的半途中 | 同一元素（或明显关联的元素）从匹配的位置/速度或延续的运动逻辑继续行进（而非凭空另起炉灶的新入场）；周边环境可随之变化 | `travel-balanced`；若需落位则配 `settle-soft` | 两章节无共用元素或需要彻底重置画面 → 改用硬切或遮挡擦除 |
+| 遮挡擦除（occlusion wipe） | 大型图形完整覆盖画面，在遮挡期间完成切换，再移开露出新章节 | 遮挡图形完全盖住画幅（或替换区域） | 新章节已在遮挡物后方完整构图就绪，随图形移出显现 | 覆盖与揭示用 `entrance-sharp`；扫过过程用 `travel-balanced` | 需要保留动势与连贯感而非全屏遮挡 → 改用硬切或连续承接 |
+| 停顿落定切（hold/settle cut） | 节拍先完整落定并被读完，然后再切换——清晰度优先于节奏（与运动中切镜相反：动作先完成并停顿，再过接缝） | 运动已落定；信息静止清晰可读（停顿 N 帧） | 下一节拍干净起步（全新入场，而非半途运动） | 落定用 `settle-soft`；下段起步用 `entrance-sharp` | 节奏与能量感比落定更重要 → 改用动作硬切 |
+| 循环复位（loop reset） | 末帧与首帧状态完全一致（位置、颜色、速度），实现无痕衔接；或设计一个刻意的可见复位节拍 | 状态等同于首帧（无痕循环），或执行刻意离场动作（可见复位） | 与循环起点完全一致；视觉速度连续 | 匹配首尾速度（常用 `travel-balanced`/linear）；可见复位用 `exit-accelerate` + 切镜 | 单次播放而非循环 → 改用常规落定收尾 |
 
-## Seam Plan (before authoring)
+## 接缝规划（打关键帧前完成）
 
-Decide, per seam, before keyframing:
+在开始打关键帧之前，先为每处接缝敲定以下要素：
 
-- chapter role — what this beat does
-- readable window — where the message coasts/holds
-- outgoing motion — what's moving at the end (direction + speed)
-- transition type — from the grammar
-- incoming motion — what's moving at the start
-- easing anchor — the supporting curve
-- cut/hold frame — the exact seam frame; in-motion vs at-rest
-- reason for the seam — continuity / contrast / rhythm reset / land a point
+- 章节角色（chapter role）—— 本节拍承担的任务
+- 可读窗口（readable window）—— 核心信息滑行或停顿的区间
+- 离场运动（outgoing motion）—— 结尾处正在移动的元素（方向 + 速度）
+- 转场类型（transition type）—— 从上述转场语法中择一
+- 入场运动（incoming motion）—— 下段开头正在移动的元素
+- 缓动锚点（easing anchor）—— 配套支撑曲线
+- 切点/停顿帧（cut/hold frame）—— 精确的接缝帧号；运动中切还是静止后切
+- 接缝动机（reason for the seam）—— 保持连续性 / 制造反差 / 重置节奏 / 定格强调
 
-## Seam Verification
+## 接缝验证
 
-Inspect the two boundary frames per seam:
+针对每处接缝，逐一检查相邻的两帧边界画面：
 
-- Render the outgoing last frame and the incoming first frame; confirm each meets
-  its row's two frame conditions above.
-- Cut-on-action / jump cut: outgoing last frame is still moving (not settled);
-  direction + perceived velocity match on the incoming first frame. Check the
-  outgoing motion would continue if the chapter were extended — if the object
-  reaches its final target on the seam, it is a settle cut, not cut-on-motion.
-- Masked swap / occlusion wipe: no gap frame where neither chapter is composed;
-  the mask/cover fully occludes at the swap.
-- Continuous carry: the carried element's position + velocity match across the
-  seam, or the motion logic is visibly continuous enough that the eye can follow
-  it (related element / transform is fine).
-- Hold/settle cut: the message is readable and at rest before the cut.
-- Loop reset: first and last frames match (position, color, velocity) unless the
-  reset is intentional.
+- 渲染并对比离场末帧与入场首帧，确认两帧均满足上表对应行的双帧条件。
+- 动作硬切 / 跳切：离场末帧仍在运动中（未落定）；入场首帧的方向与视觉速度与之匹配。检查离场动作在延长章节后是否会继续延伸——如果物体恰好在接缝帧到达了最终落点，那就成了停顿落定切，而非动作硬切。
+- 运动遮罩切换 / 遮挡擦除：不能出现新旧章节都未就位的空白缝隙帧；切换瞬间遮罩/遮挡物必须完全盖住目标区域。
+- 连续承接：被承接元素在接缝两侧的位置与速度须衔接吻合，或运动逻辑足够连贯清晰、能让视线自然追踪（关联元素或形态变换亦可）。
+- 停顿落定切：切镜前核心信息必须已完全静止且清晰可读。
+- 循环复位：除非刻意做可见复位，否则首末帧的位置、颜色与速度必须完全一致。
 
-## Guardrails
+## 防踩坑守则
 
-- Jump/hard cuts need repeated rhythm or a clear editorial reason; one isolated
-  interrupted move can look broken.
-- Cut-on-motion should usually match direction/velocity across the cut.
-- Avoid high-energy chapter cuts for calm luxury/institutional tone, final logo
-  lockups, legal text, or anything that must settle to be understood.
+- 跳切与硬切需要依靠重复节奏或明确的剪辑动机来成立；孤立出现的一次中断动作往往显得像穿帮或卡顿。
+- 运动中切镜通常应在切点两侧匹配运动方向与视觉速度。
+- 沉稳奢华或机构基调的作品、最终 Logo 落版、法务条款以及任何必须静止落定才能读懂的内容，切忌使用高能量章节硬切。

@@ -1,99 +1,84 @@
-# Recipe: Product, Launch, And Social Promo
+# 配方：产品发布与社交推广（Product, Launch, And Social Promo）
 
-Use for product launches, feature announcements, app/product card reveals,
-release notes visuals, social promos, and short marketing-style Lottie scenes.
+适用于产品发布、新功能公告、App/产品卡片揭示、版本更新视觉图、社交媒体推广以及短营销风格的 Lottie 场景。
 
-## User-Language Aliases
+## 用户常见表达
 
-- "product launch animation", "feature announcement", "new feature promo"
-- "social post animation", "app screenshot reveal", "launch card"
-- "show off this product", "announcement banner", "release animation"
+- “产品发布动画”、“新功能公告”、“新特性宣传”
+- “社交媒体动态贴”、“App 截图揭示”、“发布卡片”
+- “展示这个产品”、“公告横幅”、“版本发布动效”
 
-## Defaults
+## 默认规则
 
-- Treat the product/feature as the hero.
-- Use full-frame composition unless the user asks for a transparent asset.
-- Keep copy short and readable; animate one message clearly.
-- Pair one claim with one product-proof object. Avoid screenshot collages.
-- Avoid generic launch-card layouts when no product signal is visible.
-- Follow the object budget in `design-taste.md`: hero first, support detail
-  second, accent system last.
-- Expose slots for headline, subhead, accent color, and background color when
-  useful.
+- 始终把产品或核心功能作为视觉主角（Hero）。
+- 除非用户要求透明素材，否则采用全画面构图。
+- 文案简短易读，一个场景只清晰传达一个核心信息。
+- 将“一个核心主张”与“一个产品佐证物”配对呈现，避免堆砌截图拼贴墙。
+- 若画面中缺乏可见的产品特征信号，避免套用千篇一律的通用发布卡片版式。
+- 遵循 `design-taste.md` 中的元素预算：主角优先，辅助细节其次，点缀系统垫后。
+- 视需要暴露主标题、副标题、强调色和背景色插槽。
 
-## Before Authoring
+## 制作前准备
 
-- Define the hero: product screenshot, feature surface, logo, object, or single
-  message.
-- Define the product signal: UI fragment, thumbnail, feature callout, data chip,
-  branded shape, or recognizable workflow step.
-- Define the proof: screenshot detail, believable UI state, metric, workflow
-  step, customer result, or capability demo.
-- Define the final poster frame: headline position, product scale, CTA/message
-  focus, and supporting detail.
-- Define believability through coherent product state, workflow, copy, and
-  hierarchy, not by adding more interface fragments.
-- Decide which accents support the offer. Remove decoration that does not frame,
-  reveal, or emphasize the product.
+- 明确主角：产品截图、功能界面、Logo、实体对象或单句核心信息。
+- 明确产品特征信号：UI 片段、缩略图、功能标注、数据标签、品牌图形或具辨识度的工作流步骤。
+- 明确佐证物：截图细节、可信的 UI 状态、业务指标、工作流演示、客户成果或能力展示。
+- 明确终帧海报构图：标题位置、产品缩放比例、CTA/核心信息焦点以及辅助细节布局。
+- 通过自洽的产品状态、工作流、文案与视觉层级来建立可信度，而不是堆叠更多零碎界面元素。
+- 审视哪些点缀能真正烘托核心卖点；移除不能起框景、揭示或强调产品作用的冗余装饰。
 
-## Presets
+## 预设
 
-- `hero-card-reveal`: product card/screenshot enters, headline follows.
-- `feature-spotlight`: one feature area highlights with label/callout.
-- `launch-burst`: title/product reveal with restrained celebratory accents.
-- `social-loop`: short looping promo with clear first/final frame.
-- `update-stack`: multiple feature chips/cards stagger into place.
-- `proof-object`: claim enters, one product proof animates, support copy follows.
+- `hero-card-reveal`：产品卡片/截图先行入场，主标题紧随其后。
+- `feature-spotlight`：聚焦高亮某一功能区域，并配以标签或标注呼出。
+- `launch-burst`：标题/产品揭示搭配克制的庆典感点缀。
+- `social-loop`：短时循环推广动效，首帧与终帧干净清晰。
+- `update-stack`：多个功能标签/卡片错峰落位。
+- `proof-object`：先提出主张，再通过一个产品佐证对象动态演示，最后辅助文案跟进。
 
-## Timing And Easing
+## 时间与缓动
 
-- Single announcement: 90-150 frames.
-- Multi-beat product scene: 150-240 frames.
-- Use premium ease-out for hero elements and small staggers for supporting
-  copy/chips.
-- Keep any loop subtle enough for social/product contexts.
+- 单条公告：90-150 帧。
+- 多节拍产品场景：150-240 帧。
+- 主角元素使用高质感缓出（ease-out），辅助文案与标签使用小幅错峰入场。
+- 若包含循环动态，幅度应足够克制，适配社交与产品展示语境。
 
-## Ask Only When Needed
+## 仅在必要时询问
 
-- Ask for exact headline/subhead if missing.
-- Ask for product asset/screenshot if the prompt expects one but none exists.
-- Ask aspect ratio only if platform is unclear and it changes composition.
+- 若缺失确切主标题/副标题，向用户询问文案。
+- 若提示词预期展示产品素材/截图但尚未提供，向用户索取。
+- 仅在投放平台不明确且宽高比会影响构图时，询问画面比例。
 
-## Construction Notes
+## 构建要点
 
-- Build around a hero layer, copy group, accent layer, and optional background.
-- Use camera scene motion as secondary when the prompt asks for pan/zoom/tour.
-- Use visual effects as secondary for glow, glass, sweep, or burst treatments.
-- Use one contained gradient or idle loop at most unless the prompt is
-  effect-led.
-- Demonstrate the claim with a believable artifact; do not only assert "fast",
-  "easy", or "trusted".
-- Avoid stuffing too many feature points into one short scene.
-- Replace empty cards with screenshot detail, mini UI rows, product thumbnails,
-  feature labels, metric chips, or branded placeholders with clear meaning.
-- Use supporting chips or callouts only when they clarify the feature or offer.
-- If the scene feels crowded, simplify the offer, enlarge the hero, or merge
-  support details before adding more product chrome.
-- Keep the final frame strong enough to work as a static product graphic.
+- 围绕“主角图层、文案组、点缀图层、可选背景”四个层级搭建结构。
+- 当提示词要求平移、缩放或界面巡览时，引入“镜头与场景运动”作为辅助配方。
+- 需要发光、玻璃、扫光或迸发质感时，引入“视觉特效”作为辅助配方。
+- 除非是特效主导场景，否则最多只使用一个受控渐变或微弱待机循环。
+- 用可信的界面或交互产物证明卖点，而不仅仅用文字空喊“更快”、“更简单”或“更值得信赖”。
+- 避免在短场景内硬塞过多功能卖点。
+- 用截图细节、迷你 UI 行、产品缩略图、功能标签、指标卡片或语义明确的品牌占位元素替代空白卡片。
+- 仅在能明确阐释功能或卖点时使用辅助标签或标注。
+- 若画面显得拥挤，先精简卖点、放大主角或合并辅助细节，而不是继续堆加产品外框装饰。
+- 确保终帧视觉足够扎实，可直接当作静态产品宣传图使用。
 
-## Common Failure Modes
+## 常见失败模式
 
-- Looks like a generic ad rather than the user's product.
-- Claim is not backed by a visible product proof.
-- Too much copy appears too fast.
-- Effects compete with the product.
-- Final frame lacks a clear offer or feature focus.
-- Product surface is too small, blank, or abstract to identify.
-- Empty cards and decorative accents make the scene feel template-like.
-- Believable-looking UI detail is dense but does not explain the product.
+- 看起来像泛泛的通用广告，而非用户自己的产品。
+- 核心主张缺乏可见的产品佐证。
+- 文案过多且出现过快，观众来不及阅读。
+- 特效喧宾夺主，与产品本体争抢注意力。
+- 终帧缺少清晰的卖点或功能焦点。
+- 产品界面过小、空白或过于抽象，难以辨认。
+- 空卡片和装饰点缀让画面充满廉价模板感。
+- 看似真实的 UI 细节过于密集，却没讲清楚产品到底做什么。
 
-## Acceptance Checks
+## 验收检查
 
-- Product/feature is unmistakably the hero.
-- Claim, product proof, and final message agree.
-- The scene includes product-specific visual information, not only generic
-  containers.
-- Product/content detail is coherent and readable without becoming crowded.
-- Copy is readable and not overcrowded.
-- Final frame works as a poster frame.
-- Motion feels polished, not like a template dump.
+- 产品/核心功能毫无疑问是视觉主角。
+- 核心主张、产品佐证与终帧信息高度一致。
+- 场景包含具体且专属的产品视觉信息，而非泛泛的占位容器。
+- 产品/内容细节逻辑连贯且清晰可读，不显得拥挤。
+- 文案易读且未过度堆砌。
+- 终帧具备静态海报级构图表现。
+- 动效精致流畅，没有生硬套模板的感觉。

@@ -1,67 +1,60 @@
-# Recipe: SVG Animation
+# 方案：SVG 动画
 
-Use for generic "animate this SVG", SVG-to-Lottie, vector illustration reveals,
-and SVG assets that are not clearly logo/icon/UI/lower-third/product/diagram
-work.
+适用于通用的“让这个 SVG 动起来”、SVG 转 Lottie、矢量插画显现，以及不属于 Logo、图标、UI、字幕条、产品宣传或示意图专项的 SVG 素材。
 
-Always read `svg-compatibility.md` with this recipe.
+使用本方案时，务必同步阅读 `svg-compatibility.md`。
 
-## User-Language Aliases
+## 用户常用表达
 
-- "turn this SVG into Lottie", "animate this vector", "SVG reveal"
-- "make this illustration move", "draw this SVG", "bring this SVG to life"
+- "turn this SVG into Lottie"、"animate this vector"、"SVG reveal"（如：“把这个 SVG 转成 Lottie”、“让这个矢量图动起来”、“SVG 显现动效”）
+- "make this illustration move"、"draw this SVG"、"bring this SVG to life"（如：“让这幅插画动起来”、“把 SVG 画出来”、“让这个 SVG 活起来”）
 
-## Defaults
+## 默认规范
 
-- Keep output transparent unless the SVG is clearly a full-frame illustration or
-  the user requests a background.
-- Preserve the source composition and viewBox.
-- Animate meaningful structure: groups, paths, strokes, accents, labels, or
-  visual flow.
-- Route technical diagrams, product promos, and effect-led requests to their
-  specific recipes when those are the main deliverable.
+- 除非 SVG 明显是一幅全画幅插画或用户要求添加背景，否则默认输出透明背景。
+- 完整保留原始构图与 `viewBox`。
+- 围绕有意义的结构制作动画：分组、路径、描边、点缀元素、标签或视觉动线。
+- 当核心交付物属于技术示意图、产品宣传或特效主导类需求时，应转交对应的专项方案处理。
 
-## Presets
+## 预设风格
 
-- `path-draw`: strokes draw on with trim paths, then settle/fill.
-- `layer-unfold`: grouped elements reveal in depth or reading order.
-- `fill-sweep`: solid regions receive a directional color or opacity reveal.
-- `illustration-drift`: tiny grouped parallax/position motion after reveal.
-- `morph-lite`: small shape/position changes, only when source paths are safe.
+- `path-draw`：先通过修剪路径绘制描边，随后落位或显现填充。
+- `layer-unfold`：按景深层次或阅读顺序依次展开各分组元素。
+- `fill-sweep`：对纯色区域施加带方向性的色彩或透明度扫过显现。
+- `illustration-drift`：显现完成后，各分组附带轻微的视差或位移漂浮感。
+- `morph-lite`：小幅度的形状或位置变换，仅在源路径结构安全兼容时使用。
 
-## Timing And Easing
+## 时长与缓动
 
-- Simple SVG/icon: 45-90 frames.
-- Complex illustration: 90-180 frames.
-- Use trim-path pacing based on perceived length, not raw segment count.
-- Use calm ease-out for assembly and avoid morphing unless geometry is safe.
+- 简单 SVG/图标：45-90 帧。
+- 复杂插画：90-180 帧。
+- 修剪路径的绘制节奏应按视觉感知长度分配，而非按原始路径段数机械均分。
+- 拼装过程使用平缓的缓出（ease-out）；除非几何结构安全，否则避免使用路径变形。
 
-## Ask Only When Needed
+## 按需追问
 
-- Ask what part should move if the SVG is complex and no intent is given.
-- Ask transparent vs full-frame only when source framing is ambiguous.
-- Ask whether exact final fidelity matters if the prompt invites creative
-  transformation.
+- 如果 SVG 结构复杂且用户未说明意图，询问希望哪些部分动起来。
+- 仅在源画幅边界不明确时，询问需要透明背景还是全画幅背景。
+- 如果提示词鼓励创意演绎，询问是否需要严格还原最终静态视觉。
 
-## Construction Notes
+## 构建要点
 
-- Inspect groups and paths before deciding animation units.
-- Resolve SVG styling and transforms enough that Lottie output is predictable.
-- Use masks/reveals for complex filled shapes; use trim paths for clean strokes.
-- Avoid path morphing unless paths have compatible vertex structure.
-- Expose slots for accent color, background color when used, and optional scale
-  or emphasis controls when useful.
+- 在确定动画单元前，先检查所有分组与路径结构。
+- 充分解析 SVG 样式与变换，确保 Lottie 输出表现可控、可预期。
+- 对复杂的填充图形采用遮罩/显现手法；对干净的描边采用修剪路径。
+- 除非源路径与目标路径具备兼容的顶点结构，否则避免路径变形。
+- 按需暴露点缀色、背景色（如有背景）以及可选的缩放或强调控件插槽。
 
-## Common Failure Modes
+## 常见失败模式
 
-- Final frame no longer matches the source.
-- Hidden CSS styling disappears after conversion.
-- Fill rules or masks break holes/intersections.
-- Arbitrary path fragments move without a readable idea.
+- 最终帧与源 SVG 视觉效果不一致。
+- 转换后隐藏的 CSS 样式丢失。
+- 填充规则或遮罩导致镂空或交集区域破损。
+- 零散的路径片段随意乱动，缺乏清晰的视觉逻辑。
 
-## Acceptance Checks
+## 验收检查
 
-- Final frame matches the SVG source visually unless creative change was asked.
-- No holes, clips, masks, gradients, or intersections break in Skottie.
-- The animation has a clear reading order or reveal logic.
-- Transparent/full-frame background policy is intentional.
+- 除非明确要求创意改动，否则最终帧在视觉上与源 SVG 保持一致。
+- 在 Skottie 中无任何镂空、裁剪、遮罩、渐变或交集渲染异常。
+- 动画具有清晰的阅读顺序或显现逻辑。
+- 透明背景或全画幅背景的策略选择意图明确。

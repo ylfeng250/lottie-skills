@@ -1,35 +1,29 @@
-# Player Contract
+# 播放器契约（Player Contract）
 
-Use this reference before creating, editing, fixing, or verifying any scene.
+在创建、编辑、修复或验证任何场景之前，请先查阅本参考文档。
 
-## Setup
+## 环境搭建
 
-Use the official player project. Do not verify through a custom page,
-`lottie-web`, or another renderer.
+请使用官方播放器项目，切勿通过自定义页面、`lottie-web` 或其他渲染器进行验证。
 
-If the player project is missing:
+如果本地尚未安装播放器项目：
 
 ```bash
-npx degit diffusionstudio/lottie my-animation
+npx degit ylfeng250/lottie-skills my-animation
 cd my-animation
 npm install
+# 国内网络环境可使用镜像源加速安装：
+# npm install --registry=https://registry.npmmirror.com
 npm run dev
 ```
 
-The dev server defaults to port `3030`, but never assume it. On `npm run dev`,
-Vite prints the URL it bound to (`Local: http://localhost:<port>/`) and falls
-back to the next free port when `3030` is taken — e.g. when another project
-folder is already serving. Treat that printed port as the source of truth and
-use it as `<port>` in every curl and navigation below; a second folder's server
-answers on a different port, so a blind request to `3030` will hit the wrong
-project.
+开发服务器默认端口为 `3030`，但绝不要硬编码假设该端口。运行 `npm run dev` 时，Vite 会输出实际绑定的地址（`Local: http://localhost:<port>/`）；当 `3030` 被占用时（例如另一个项目目录正在运行服务），Vite 会自动顺延到下一个空闲端口。请务必以终端打印的端口为准，并在下文所有的 curl 和浏览器访问中使用该 `<port>`；否则盲目请求 `3030` 可能会命错项目。
 
-If the project already exists, use its existing setup and start `npm run dev`
-when browser verification is needed.
+如果项目已存在，沿用现有配置即可，在需要浏览器验证时启动 `npm run dev`。
 
-## Scene Layout
+## 场景目录结构
 
-Every renderable scene lives under `public/projects/`:
+所有可渲染的场景均位于 `public/projects/` 目录下：
 
 ```text
 public/
@@ -43,83 +37,56 @@ public/
         <font files>
 ```
 
-- `lottie.json` is required. A scene without it is ignored.
-- Project and scene slugs become URL segments: `/<project>/<scene>`.
-- Scene ordering comes from the trailing number in `scene-<N>`.
-- Put image assets next to the scene and reference them by bare filename in
-  `assets[].p`, for example `"p": "logo.svg"`.
-- Put font files (`.ttf`, `.otf`, `.ttc`) next to the scene to render native text.
-  The loader passes every scene font to Skottie; see "Native Text" below.
+- `lottie.json` 为必需文件；缺少该文件的场景会被忽略。
+- 项目标识（project slug）和场景标识（scene slug）会直接映射为 URL 路径：`/<project>/<scene>`。
+- 场景排序依据 `scene-<N>` 末尾的数字决定。
+- 图片资源应放在场景同级目录下，并在 `assets[].p` 中使用裸文件名引用，例如 `"p": "logo.svg"`。
+- 字体文件（`.ttf`、`.otf`、`.ttc`）应放在场景同级目录下以渲染原生文本。加载器会将场景目录中的所有字体传递给 Skottie，详见下文“原生文本”。
 
-## Target Scene Policy
+## 目标场景解析策略
 
-- Resolve target scenes by authority. A user-provided file path wins. A browser
-  URL route like `/<project>/<scene>` wins next and maps to
-  `public/projects/<project>/<scene>/lottie.json`. An already-known
-  project/scene for the task wins next.
-- Do not let the active scene from `GET /__context`, the `live` block in
-  `/__context`, or `/__context.live` override a known file path, URL, or
-  project/scene.
-- If project/scene is known, navigate directly to
-  `http://localhost:<port>/<project>/<scene>` and inspect frames there with
-  `?frame=<N>`.
-- Use the active project/scene from `GET /__context` only when the task is
-  explicitly to edit what is currently on screen and no more specific target
-  exists.
-- If creating new work without a target, create a new project/scene or the next
-  available `scene-<N>`.
-- For dropped, uploaded, or imported Lottie JSON, work on the generated scene
-  under `public/projects/<imported-project>/<scene>/lottie.json`, not the
-  original dropped/uploaded JSON context.
-- Before editing, verify the resolved file is the intended
-  `public/projects/<project>/<scene>/lottie.json`; before overwriting an
-  existing `lottie.json`, re-read the current file from disk.
-- Overwrite `public/projects/main-project/scene-1/lottie.json` only when it is
-  still the untouched placeholder. If unsure, create a new scene.
+- 按优先级解析目标场景：用户显式提供的文件路径优先级最高；其次是浏览器 URL 路由（如 `/<project>/<scene>`，映射到 `public/projects/<project>/<scene>/lottie.json`）；再次是当前任务已知的 project/scene。
+- 不要让 `GET /__context` 中的当前激活场景、`/__context` 中的 `live` 块或 `/__context.live` 覆盖已知的文件路径、URL 或 project/scene。
+- 若已知 project/scene，请直接访问 `http://localhost:<port>/<project>/<scene>`，并使用 `?frame=<N>` 检查指定帧。
+- 仅当任务明确要求编辑“当前屏幕上正在展示的内容”且没有更具体的目标时，才使用 `GET /__context` 返回的激活 project/scene。
+- 若需新建作品且未指定目标，请创建新的 project/scene，或使用下一个可用的 `scene-<N>`。
+- 对于拖入、上传或导入的 Lottie JSON，应在生成的场景文件 `public/projects/<imported-project>/<scene>/lottie.json` 上操作，而非原始拖入/上传的 JSON 上下文。
+- 编辑前，务必确认解析出的文件正是目标 `public/projects/<project>/<scene>/lottie.json`；覆盖现有 `lottie.json` 前，请重新从磁盘读取当前文件内容。
+- 仅当 `public/projects/main-project/scene-1/lottie.json` 仍是未修改的默认占位文件时，才允许直接覆盖；如有不确定，请新建场景。
 
-Treat `main-project/scene-1` as safe to overwrite only if it has one simple
-background layer, no meaningful assets, no custom controls, and a generic name
-such as `Scene 1 - 512x512`.
+仅当 `main-project/scene-1` 满足以下条件时才可视为可安全覆盖：仅包含一个简单背景图层、无实质资源文件、无自定义控件，且名称为通用占位名（例如 `Scene 1 - 512x512`）。
 
-## Live Editor Behavior
+## 实时编辑器行为
 
-- The scene tree watches folders and updates live.
-- Editing an existing `lottie.json` may require reload or re-navigation.
-- Slot edits in the UI are written back through `/__scenes/lottie`, so re-read
-  source before applying another edit.
+- 场景树会监听目录变化并实时更新。
+- 修改已有的 `lottie.json` 后，可能需要刷新页面或重新导航。
+- 在 UI 中对插槽（Slot）所做的修改会通过 `/__scenes/lottie` 写回磁盘，因此在执行下一次编辑前请重新读取源文件。
 
-## Context Endpoint
+## 上下文端点（Context Endpoint）
 
-Use the context endpoint for project-tree discovery, last-modified checks, and
-observational playback state:
+可使用上下文端点查看项目树结构、检查文件最后修改时间，以及观察播放状态：
 
 ```bash
 curl -s http://localhost:<port>/__context
 ```
 
-It reports the project tree, active project/scene, frame, total frames, fps, and
-last-modified times. Treat that active scene as observational unless the task is
-explicitly to edit what is currently on screen and no path, URL route, or known
-project/scene target exists.
+该接口会返回项目树、当前激活的 project/scene、当前帧、总帧数、帧率（fps）及最后修改时间。除非任务明确要求编辑当前屏幕内容且不存在文件路径、URL 路由或已知的 project/scene 目标，否则应仅将当前激活场景作为观察参考。
 
-## Frame Pinning
+## 定帧检查（Frame Pinning）
 
-Inspect exact frames by navigating to:
+可通过访问以下地址精确检查指定帧：
 
 ```text
 http://localhost:<port>/<project>/<scene>?frame=<N>
 ```
 
-`?frame=N` seeks and pauses on load. Use frame `0`, midpoint, and `op - 1` for
-new scenes; use focused frames for small edits. The canvas is
-`<canvas id="main-canvas">`.
+`?frame=N` 会在加载时自动跳转到第 `N` 帧并暂停。新建场景应至少检查第 `0` 帧、中点帧以及 `op - 1` 帧；小幅修改可针对受影响的关键帧进行聚焦检查。画布元素为 `<canvas id="main-canvas">`。
 
-## Slots And Controls
+## 插槽与控件（Slots & Controls）
 
-Use slots for user-editable values that should appear in the player properties
-panel. The player discovers slots automatically through Skottie.
+对于需要暴露给用户在播放器属性面板中编辑的参数，请使用插槽（Slots）。播放器会通过 Skottie 自动发现这些插槽。
 
-Top-level slot pattern:
+顶层插槽定义格式：
 
 ```json
 {
@@ -130,13 +97,13 @@ Top-level slot pattern:
 }
 ```
 
-Reference a slot with `sid` on a compatible property:
+在类型兼容的属性上通过 `sid` 引用插槽：
 
 ```json
 { "c": { "sid": "accentColor" } }
 ```
 
-Add `controls.json` next to `lottie.json` when labels or numeric ranges matter:
+当需要自定义标签名或数值范围时，在 `lottie.json` 同级目录下添加 `controls.json`：
 
 ```json
 {
@@ -147,32 +114,24 @@ Add `controls.json` next to `lottie.json` when labels or numeric ranges matter:
 }
 ```
 
-Slot value types map to controls:
+插槽值类型与 UI 控件的映射关系：
 
-| Slot value | Control |
+| 插槽值类型 | 控件类型 |
 | --- | --- |
-| number | slider |
-| RGBA array `0..1` | color picker |
-| two-number array | two number inputs |
-| string text slot | text input |
+| 数值（number） | 滑块（slider） |
+| `0..1` 范围的 RGBA 数组 | 取色器（color picker） |
+| 二元数值数组 | 双数值输入框（two number inputs） |
+| 字符串文本插槽 | 文本输入框（text input） |
 
-Slot types must match the properties that reference them.
+插槽的数据类型必须与引用它的属性类型保持一致。
 
-### One control, many slots (`targetSids`)
+### 单控件驱动多插槽（`targetSids`）
 
-When one value appears in several slots, first prefer a **single shared slot**:
-reference the same `sid` from every property; one control drives them all, nothing
-else needed.
+当同一个值出现在多处时，优先使用**单个共享插槽**：所有相关属性都引用同一个 `sid`，单个控件即可统一驱动，无需额外配置。
 
-Use `targetSids` only when the value cannot share one slot. The control writes to its
-own `sid` plus every id in `targetSids`, and those targeted slots are hidden from the
-panel. List extra targets only, never repeat the primary `sid`; the primary and every
-target must be the same type.
+仅当该值无法共享同一个插槽时，才使用 `targetSids`。该控件会同时写入自身的 `sid` 以及 `targetSids` 中的所有 ID，且被关联的目标插槽会在面板中自动隐藏。列表中只需填写额外的目标 ID，切勿重复主 `sid`；主插槽与所有目标插槽必须为相同类型。
 
-In practice that means native text: a text slot carries the whole text document (font,
-size, fill, stroke), so the same string at different sizes or styles cannot share one
-slot — give each copy its own slot and drive them with one control. Same-type non-text
-values (a color, a size) should usually share a single slot, so they rarely need this.
+在实际场景中，这主要用于原生文本：文本插槽承载的是完整的文本文档对象（包含字体、字号、填充、描边等），因此相同文案在不同字号或样式下无法共享同一个插槽——此时应为每处文案分别建立插槽，再用单个控件联动驱动。同类型的非文本值（如颜色、尺寸）通常可直接共享单个插槽，极少需要 `targetSids`。
 
 ```json
 {
@@ -183,143 +142,74 @@ values (a color, a size) should usually share a single slot, so they rarely need
 }
 ```
 
-## Native Text
+## 原生文本（Native Text）
 
-Native Lottie text layers (`ty:5`) and text slots render in this player, as long
-as the scene supplies the font. The loader discovers every `.ttf`/`.otf`/`.ttc`
-file in the scene folder and hands all of them to `MakeManagedAnimation`
-alongside images. Skottie loads those bytes into a font manager and resolves each
-text layer by the font's **embedded family name** — so the contract is:
+只要场景提供了对应字体，本播放器即可直接渲染原生 Lottie 文本图层（`ty:5`）与文本插槽。加载器会自动发现场景目录中的所有 `.ttf`/`.otf`/`.ttc` 文件，并与图片资源一同传给 `MakeManagedAnimation`。Skottie 会将这些字体字节加载进字体管理器，并依据字体内部**嵌入的字体族名（embedded family name）**解析每个文本图层，因此需遵守以下契约：
 
-1. Drop the font file in the scene folder (next to `lottie.json`).
-2. Declare it in the Lottie's top-level `fonts.list`, e.g.
-   `{ "fName": "Inter", "fFamily": "Inter", "fStyle": "Regular", "ascent": 75 }`.
-   `fFamily` must equal the font's real embedded family name (not the filename).
-3. Reference that font from text documents via `f` (matching `fName`).
+1. 将字体文件放入场景目录（与 `lottie.json` 同级）。
+2. 在 Lottie 顶层的 `fonts.list` 中声明字体，例如：
+   `{ "fName": "Inter", "fFamily": "Inter", "fStyle": "Regular", "ascent": 75 }`。
+   其中 `fFamily` 必须与字体文件内部真实的嵌入字体族名一致（而非文件名）。
+3. 在文本文档中通过 `f` 引用该字体（与 `fName` 保持一致）。
 
-The font's **filename is irrelevant** to resolution — Skottie matches on the
-embedded family name, not the asset key — but keep it unique within the folder so
-it does not collide with an image. If no matching font is present, the text layer
-renders transparent (the classic "blank text" failure).
+字体文件的**文件名本身不影响解析**——Skottie 匹配的是嵌入的字体族名而非资源键名——但仍需保持目录内文件名唯一，避免与图片文件冲突。如果找不到匹配的字体，文本图层会渲染为空白透明（即典型的“文本消失”问题）。
 
-- Text slots (editable text in the properties panel) work the same way — the slot
-  still needs the font present. Use them by default for primary scene copy:
-  headlines, hooks, titles, taglines, CTAs, closing lockups, product/feature
-  names, and short status/result callouts. Centered, self-contained copy is
-  slot-safe; let it re-center after string edits.
-- Decide slotting per text layer. Leave a layer unslotted only when that layer's
-  exact string controls layout or timing: code/terminal rows, hand-spaced lists,
-  cursor/token offsets, masks, path/morph/per-character reveals, or tiny
-  incidental labels.
-- Native editable text slots must use the keyframed text-document shape: layer
-  fallback at `layers[].t.d.k[0].s`, slot binding via `layers[].t.d.sid`, and
-  top-level slot document at `slots[id].p.k[0].s`. The editable string lives at
-  `slots[id].p.k[0].s.t`. Do not author new text slots as `slots[id].p.p.t` or as
-  a direct `slots[id].p.k` text object.
-- For keyframed text slots, the slot property must use `"a": 1`:
-  `slots[id].p = { "a": 1, "k": [{ "t": 0, "s": { ...textDocument } }] }`. With
-  `"a": 0` or a missing `a` next to a text-document keyframe array, Skottie can
-  render the text slot blank. Color/scalar slots still use `"a": 0` with a plain
-  `k` value.
-- If a text slot renders blank, check: (1) slot property is `"a": 1`; (2) font
-  file is present and `fFamily` matches the embedded family name; (3) top-level
-  slot document matches the layer fallback document.
-- Vector/shape text (baking glyphs to `ty:"sh"` outlines) is no longer required
-  for text to render. Use it only when you deliberately want path-level control
-  (stroke-on reveals, glyph morphs, handwritten traces) — not as a font
-  workaround.
+- 文本插槽（可在属性面板编辑的文本）遵循相同机制，同样依赖场景目录中存在对应字体。默认应为场景核心文案启用文本插槽：主标题、引言、副标题、口号（tagline）、行动号召（CTA）、结尾品牌落版、产品/功能名称以及简短的状态/结果提示。居中且独立的文案对插槽非常安全，修改字符串后仍可自然重新居中。
+- 是否使用插槽应按文本图层逐一评估。仅当某图层的精确字符串直接控制排版或时序时才保留为非插槽：例如代码/终端行、手工对齐的列表、光标/Token 偏移、遮罩、路径/形变/逐字动画，或极小的附属标注。
+- 原生可编辑文本插槽必须采用关键帧文本文档结构：图层回退值位于 `layers[].t.d.k[0].s`，插槽绑定通过 `layers[].t.d.sid` 声明，顶层插槽文档位于 `slots[id].p.k[0].s`，可编辑字符串位于 `slots[id].p.k[0].s.t`。切勿将新建的文本插槽写成 `slots[id].p.p.t` 或直接写成 `slots[id].p.k` 文本对象。
+- 对于关键帧结构的文本插槽，插槽属性必须声明 `"a": 1`：
+  `slots[id].p = { "a": 1, "k": [{ "t": 0, "s": { ...textDocument } }] }`。如果文本关键帧数组旁写了 `"a": 0` 或遗漏了 `a`，Skottie 可能会将文本插槽渲染为空白。颜色与标量插槽仍使用 `"a": 0` 搭配普通 `k` 值。
+- 若文本插槽渲染为空白，请依次排查：（1）插槽属性是否为 `"a": 1`；（2）字体文件是否存在且 `fFamily` 与嵌入字体族名一致；（3）顶层插槽文档与图层回退文档结构是否一致。
+- 现在不再需要将文字烘焙为矢量/形状路径（`ty:"sh"` 轮廓）来绕过渲染问题。仅当确实需要路径级控制时（如描边书写揭示、字形形变、手写轨迹）才使用矢量文字，不要将其作为字体加载的权宜之计。
 
-### Point Text vs Box Text
+### 点文本（Point Text）与文本框（Box Text）
 
-A text document is **point text** by default (no `sz`): the box hugs the glyphs, so
-the layer grows horizontally as the string gets longer and only breaks at a literal
-`\r`. Keep point text where exact glyph or string placement is the design — single
-glyphs, tiles, countdown digits, per-character or choreographed type,
-mask/path/morph text, logos, terminal/code rows, and hand-tuned manual layouts; box
-text would fight their baseline and centering.
+文本文档默认为**点文本**（不含 `sz` 字段）：边界紧贴字形，图层会随字符串变长向水平方向延伸，仅在显式换行符 `\r` 处断行。当设计依赖精确字形或字符串定位时，请保留点文本——例如单字形、磁贴、倒计时数字、逐字或编排型动态字体、遮罩/路径/形变文字、Logo、终端/代码行以及手工精调的排版；文本框会干扰它们的基线与居中控制。
 
-Make it **box (paragraph) text** by adding to the text document:
+在文本文档中添加以下字段即可转为**文本框（段落文本）**：
 
-- `sz: [w, h]` — box size. Its presence is what switches the shaper to word-wrap.
-- `ps: [x, y]` — box origin (top-left), relative to the layer anchor.
-- `lh` — line height, i.e. spacing between the wrapped lines.
+- `sz: [w, h]` — 文本框宽高。它的存在会触发排版引擎按宽度自动换行。
+- `ps: [x, y]` — 文本框原点（左上角），相对于图层锚点。
+- `lh` — 行高（line height），即折行后的行间距。
 
-The shaper wraps words automatically at the `sz[0]` width. Use box text for
-**editable multi-word slots** (headlines, subtitles, quotes, CTAs) so a longer edit
-reflows onto new lines instead of overflowing the frame. Slotted box text must carry
-the identical text document — including `sz`/`ps`/`lh` — in **both** the layer
-fallback (`layers[].t.d.k[0].s`) and the slot document (`slots[id].p.k[0].s`), same
-rule as the string itself. A slot edit changes **only** `.t`; the rest of the
-document shape (box fields, `j`, `lh`, and the slot's own `p.a`/`p.k`) is preserved
-on save.
+排版引擎会在 `sz[0]` 宽度处自动按词换行。对于**可编辑的多词文本插槽**（主标题、副标题、引言、CTA 等），请使用文本框，确保用户输入较长文案时能够自动折行而非溢出画布。带插槽的文本框必须在图层回退值（`layers[].t.d.k[0].s`）和顶层插槽文档（`slots[id].p.k[0].s`）中保存**完全一致**的文本文档结构（包括 `sz`/`ps`/`lh`），与文本内容本身规则相同。编辑插槽时**仅**修改 `.t`，保存时会保留文档其余字段（文本框字段、`j`、`lh` 以及插槽自身的 `p.a`/`p.k`）。
 
-Verified in canvaskit-wasm 0.41.1: box text wraps on initial load **and re-wraps on
-live slot edits**; `j` maps `0`/`1`/`2` to left/right/center alignment within the
-box; and edit+save preserves the box fields. Two caveats are part of the contract:
+已在 `canvaskit-wasm 0.41.1` 中验证：文本框在初次加载时可自动换行，**在实时编辑插槽时也会重新折行**；`j` 的 `0`/`1`/`2` 分别对应框内左对齐/右对齐/居中对齐；编辑并保存后会完整保留文本框字段。需注意以下两条契约限制：
 
-- **Top-aligned, no vertical-centering.** Text starts at the box top and grows
-  downward; the box does not center it vertically. Set `ps` to the intended box
-  *top-left*. To visually center a known block, offset `ps.y` by hand (≈
-  `(sz[1] - blockHeight) / 2`).
-- **Height does not clip.** Only `sz[0]` (width) governs wrapping; `sz[1]` (height)
-  neither clips nor constrains — text taller than the box spills past its bottom
-  edge. Size the height generously, or expect bottom overflow on long edits.
+- **顶部对齐，不支持自动垂直居中。** 文本从文本框顶部开始向下排布，文本框不会自动将其垂直居中。`ps` 应设为期望的文本框*左上角*位置。如需将已知文本块视觉居中，需手动偏移 `ps.y`（约 `(sz[1] - blockHeight) / 2`）。
+- **高度不裁切内容。** 只有 `sz[0]`（宽度）决定换行；`sz[1]`（高度）既不裁切也不限制文本，超出高度的内容会从底部溢出。请为高度留出充足余量，或做好长文本底部溢出的布局预案。
 
-## Vector Text Vertical Placement
+## 矢量文本的垂直定位
 
-Vector text has no line-height or auto-centering. You place every glyph by hand,
-so compute the baseline from the font's cap height instead of eyeballing it.
+矢量文本没有行高概念，也不会自动居中。每个字形都需要手动定位，因此应根据字体的大写字高（cap height）计算基线，而非凭肉眼估算。
 
-- Derive cap height from the font, not a guessed number:
-  `capEm = sCapHeight / unitsPerEm`, then `cap = capEm * size`. If the font lacks
-  the metric, fall back to `capEm ≈ 0.7` (use x-height `≈ 0.52em` for all-lowercase
-  runs).
-- To vertically center a run in a container whose center is `cy`:
-  `baseline = cy + cap / 2`.
-- For a row holding two runs of different sizes (for example a small label and a
-  large value), center each run on the shared center line using its **own** cap
-  height. A shared baseline makes the smaller run sink below the larger one.
+- 从字体度量中计算大写字高，不要猜测数值：
+  `capEm = sCapHeight / unitsPerEm`，然后 `cap = capEm * size`。若字体缺少该度量值，可回退为 `capEm ≈ 0.7`（全小写文本使用 x-height `≈ 0.52em`）。
+- 若要将一段文本在中心线为 `cy` 的容器内垂直居中：
+  `baseline = cy + cap / 2`。
+- 若同一行包含两段不同字号的文本（例如小标签与大数值），应分别使用**各自**的大写字高对齐到同一条视觉中心线上。共用基线会导致小号文字视觉上明显下沉。
 
-## Background Policy
+## 背景策略
 
-- Full-frame standalone compositions should include a visible background layer
-  with a `bgColor` slot and a `controls.json` entry.
-- Transparent-by-default outputs include logos, icons, loaders, overlays, lower
-  thirds, and SVG-derived assets unless the user asks for a background.
-- Do not add an opaque rectangle just to fill the canvas.
-- If a transparent animation needs preview contrast, use the player/canvas
-  environment for verification instead of baking unwanted pixels into the JSON.
+- 全画幅独立合成作品应包含可见的背景图层，并配置 `bgColor` 插槽及对应的 `controls.json` 条目。
+- 除非用户明确要求背景，以下输出默认保持透明背景：Logo、图标、加载动画（loader）、叠加层（overlay）、字幕条（lower thirds）以及基于 SVG 派生的资源。
+- 切勿仅仅为了填满画布而随意添加一个不透明矩形。
+- 若透明动画在预览时需要对比度背景，请使用播放器/画布预览环境，而不要把多余的背景像素写进 JSON。
 
-## Verification
+## 验证流程
 
-- Validate JSON before browser verification.
-- Confirm the scene appears in `/__context`.
-- Inspect pinned frames in the browser. New scenes need frame `0`, midpoint, and
-  `op - 1`.
-- Fix blank canvas, missing assets, unstyled shapes, wrong layer order, bad
-  easing, cropped content, text overflow, and SVG artifacts before finishing.
+- 在浏览器验证前先校验 JSON 合法性。
+- 确认场景已出现在 `/__context` 中。
+- 在浏览器中通过定帧检查画面：新建场景至少检查第 `0` 帧、中点帧和 `op - 1` 帧。
+- 完成前务必修复以下问题：画布空白、资源缺失、未着色的图形、图层顺序错误、缓动异常、内容被裁切、文本溢出以及 SVG 渲染伪影。
 
-## Final Review Passes
+## 终审流程（Final Review Passes）
 
-Run lightweight render, design, and motion reviews before calling a scene
-complete. First, midpoint, and final frames are the minimum still-frame check,
-not a substitute for motion review.
+在宣布场景完成前，请执行轻量级的渲染、设计与动效三项复核。首帧、中点帧与末帧只是静帧检查的最低底线，不能替代动效复核。
 
-- Render review: validate JSON, confirm `/__context`, verify assets load, and
-  inspect pinned frames in the official player.
-- Design review: inspect frame `0`, midpoint, `op - 1`, and any major semantic
-  still. Check focal point, placement, spacing, hierarchy, typography, color
-  roles, object necessity, and final-frame strength.
-- Text alignment review: inspect text rows zoomed in, not only at full-frame. A
-  few pixels of vertical misalignment are invisible at composition scale. Confirm
-  that mixed-size runs sharing a row are cap-center aligned, that single runs are
-  optically centered in their container, and that stacked blocks (such as a
-  headline and its subline) follow an intentional vertical rhythm.
-- Motion review: scrub playback and inspect key beat frames: frame `0`, early
-  reveal, midpoint, settle or near-final, `op - 1`, loop seam if looping, and
-  semantic beats where a number resolves, word lands, logo lockup forms, chart
-  finishes drawing, CTA appears, or camera move settles.
-- Check beat order, stagger origin, timing, easing, settle/hold, loop seam,
-  camera/framing, and readability during motion.
-- If design or motion review fails, simplify and revise before finishing. A
-  valid render is not enough.
+- 渲染复核：校验 JSON、确认 `/__context` 正常、验证资源加载成功，并在官方播放器中检查定帧画面。
+- 设计复核：检查第 `0` 帧、中点帧、`op - 1` 帧以及所有核心语义静帧。核查视觉焦点、位置排版、间距、层级关系、字体排印、色彩角色、元素必要性及末帧完成度。
+- 文本对齐复核：放大检查文本行，切勿只在全画幅缩放下草草查看——几像素的垂直偏移在全局视角下很难察觉。确认同行混排的不同字号文本是否按大写字高中心对齐，单段文本是否在容器内视觉居中，以及堆叠文本块（如主标题与副标题）是否遵循有意识的垂直节奏。
+- 动效复核：拖动时间轴检查播放过程，并核查关键节拍帧：第 `0` 帧、早期揭示帧、中点帧、落定/近末帧、`op - 1` 帧、循环接缝帧（若为循环动画），以及数值定格、文字落位、Logo 落版、图表绘制完成、CTA 出现或镜头停稳等语义节拍帧。
+- 核查节拍顺序、错峰起点、时序、缓动、落定与停顿（settle/hold）、循环接缝、镜头构图以及运动过程中的可读性。
+- 若设计或动效复核未通过，应先做减法并修订后再交付。仅仅“能正常渲染”远远不够。

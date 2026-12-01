@@ -1,53 +1,48 @@
-# Recipe: Starter Projects
+# 配方：起步项目（Starter Projects）
 
-Use when the user wants to start from a type of animation rather than provide a
-specific scene. Starters are briefs and defaults, not prebuilt JSON templates.
+适用于用户希望从某一类动效出发快速起步，而不是已经提供具体场景的情况。起步项目提供的是创意简报与默认规范，而非预制好的 JSON 模板。
 
-## User-Language Aliases
+## 用户常见表达
 
-- "start a project for X", "make me a template", "give me a starting point"
-- "create a reusable animation pack", "make a launch animation from scratch"
+- “帮我起步做一个 X 项目”、“给我做一个模板”、“给我一个起点”
+- “创建一套可复用的动效包”、“从零做一个发布动画”
 
-## Starter Types
+## 起步项目类型
 
-- `brand-logo-pack`: transparent logo reveal, optional short/long variants.
-- `kinetic-title-card`: full-frame typography with slotted background/accent.
-- `broadcast-lower-third`: reusable transparent overlay with name/title slots.
-- `product-ui-feedback`: compact UI success/error/loading microinteractions.
-- `icon-loader-set`: small transparent loopable icons and loaders.
-- `svg-illustration-reveal`: SVG-derived vector reveal with compatibility pass.
-- `product-launch-card`: feature/product announcement with title, media, accent.
-- `diagram-explainer`: technical line trace with labels and callouts.
-- `data-stat-card`: KPI/stat/chart scene with count-up and direct labels.
-- `brand-card-system`: reusable layout skeleton, type system, and accent rule.
-- `parallax-scene`: layered pan/zoom or camera-follow composition.
-- `ambient-field`: two-tone background from one anchor plus one derived field.
-- `generative-loader`: one repeated primitive with phase offsets and clean loop.
-- `effects-led-promo`: title/product scene with glow, glass, sweep, or burst.
+- `brand-logo-pack`：透明背景 Logo 揭示，可选短版/长版变体。
+- `kinetic-title-card`：全画面动态排版标题卡，带背景与强调色插槽。
+- `broadcast-lower-third`：可复用的透明叠加底部信息条，含姓名/头衔插槽。
+- `product-ui-feedback`：紧凑型产品 UI 成功/错误/加载微交互。
+- `icon-loader-set`：小尺寸透明可循环图标与加载动画集合。
+- `svg-illustration-reveal`：基于 SVG 矢量的揭示动效，包含兼容性处理。
+- `product-launch-card`：功能/产品发布卡片，含标题、媒体展示区与强调元素。
+- `diagram-explainer`：带标签和标注呼出的技术线条描绘解说图。
+- `data-stat-card`：带数字递增与直接标注的 KPI/统计/图表场景。
+- `brand-card-system`：可复用的版式骨架、字体体系与强调色规范。
+- `parallax-scene`：分层平移/缩放或镜头跟随构图。
+- `ambient-field`：由单一锚点加衍生氛围场构成的双色调背景。
+- `generative-loader`：单一重复图元配合相位错开的无缝循环加载器。
+- `effects-led-promo`：带发光、玻璃质感、扫光或迸发特效的标题/产品推广场景。
 
-## Briefing Defaults
+## 简报默认配置
 
-If the user does not provide details, choose sensible defaults:
+若用户未提供具体细节，采用以下合理默认值：
 
-- Canvas: 512x512 for icons/logos/loaders, 1920x1080 for broadcast/title/promo
-  work, or match the source SVG/viewBox when supplied.
-- Frame rate: 60 fps.
-- Duration: 60-120 frames for compact work, 120-180 frames for title/promo/story
-  work.
-- Background: transparent for reusable overlays/assets, slotted background for
-  full-frame compositions.
-- Controls: expose only values the user is likely to edit.
+- 画布尺寸：图标/Logo/加载器使用 512x512，广电/标题/推广类使用 1920x1080；若提供了源 SVG，则匹配其 `viewBox` 尺寸。
+- 帧率：60 fps。
+- 时长：紧凑型动效 60-120 帧，标题/推广/叙事类 120-180 帧。
+- 背景策略：可复用叠加层/组件素材用透明背景，全画面构图使用带插槽的背景。
+- 控件暴露：仅暴露用户真正可能需要编辑的参数值。
 
-## Ask Only When Needed
+## 仅在必要时询问
 
-- Ask for exact copy/assets if the starter cannot be meaningful without them.
-- Ask intended placement/platform only when size/background policy is unclear.
-- Ask whether the starter should include an exit animation for overlays.
+- 若缺少确切文案或素材会导致起步项目失去意义，向用户询问。
+- 仅在投放位置/平台不明确且影响尺寸或背景策略时询问。
+- 对于叠加层类型，询问是否需要包含退场动画。
 
-## Acceptance Checks
+## 验收检查
 
-- The starter produces a concrete scene direction, not a generic list of ideas.
-- The selected primary recipe is clear before JSON authoring starts.
-- The background policy and output size match the intended use.
-- Any starter with stats, charts, loops, particles, or fields has a Skottie-safe
-  construction plan before authoring.
+- 起步项目产出的是具体可执行的场景方向，而非泛泛的创意清单。
+- 在编写 JSON 之前，已明确选定主配方。
+- 背景策略与输出尺寸符合预期用途。
+- 凡涉及统计数字、图表、循环、粒子或氛围场的起步项目，在制作前均已制定 Skottie 渲染安全的构建方案。

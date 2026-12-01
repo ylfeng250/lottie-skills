@@ -1,72 +1,63 @@
-# Recipe: Logo Animation
+# 方案：Logo 动画
 
-Use for brand marks, wordmarks, logo reveals, intro/outro marks, app splash
-marks, and SVG logo sources.
+适用于品牌图形标志、文字标识（wordmark）、Logo 显现、片头/片尾标识、App 启动页标识以及 SVG 格式的 Logo 源素材。
 
-## User-Language Aliases
+## 用户常用表达
 
-- "make my logo move", "logo reveal", "animate our mark", "app splash"
-- "draw in this logo", "intro logo", "outro bug", "wordmark animation"
+- "make my logo move"、"logo reveal"、"animate our mark"、"app splash"（如：“让我的 Logo 动起来”、“Logo 出场动画”、“给品牌标志加动效”、“App 启动页动画”）
+- "draw in this logo"、"intro logo"、"outro bug"、"wordmark animation"（如：“把 Logo 画出来”、“片头 Logo”、“片尾角标”、“文字标识动效”）
 
-## Defaults
+## 默认规范
 
-- Preserve brand shape, color, spacing, and final lockup unless asked to
-  redesign.
-- Default to transparent background.
-- Build toward a clean lockup, settle, then hold. The held lockup is where the
-  brand registers.
-- Ask for brand constraints only when the source does not imply them or when the
-  user asks for a specific style.
-- Read `svg-compatibility.md` when the logo source is SVG.
+- 除非明确要求重新设计，否则完整保留品牌图形、色彩、间距及最终组合定版（lockup）。
+- 默认使用透明背景。
+- 动画应逐步构建出清晰的组合定版，平稳落位并保持停顿。定版后的停留时间是建立品牌记忆的关键。
+- 仅在源文件未体现品牌约束或用户要求特定风格时，才进一步询问品牌规范。
+- 当 Logo 源素材为 SVG 时，务必先阅读 `svg-compatibility.md`。
 
-## Presets
+## 预设风格
 
-- `mark-draw`: trim-path or mask reveal for line/outline logos.
-- `assemble-settle`: pieces enter from nearby offsets and settle into the mark.
-- `premium-fade`: soft opacity/scale reveal with subtle final polish.
-- `accent-sweep`: brand accent passes across the mark, then disappears.
-- `wordmark-cascade`: letters or word groups reveal in restrained stagger.
-- `splash-pop`: compact app/splash reveal with a short hold.
-- `shape-vocabulary-build`: brand shapes assemble first; wordmark lands as the
-  payoff.
+- `mark-draw`：适用于线条/轮廓类 Logo，通过修剪路径或遮罩实现绘制显现。
+- `assemble-settle`：各部件从邻近偏移位置入场，并平稳拼装落位为完整标志。
+- `premium-fade`：柔和的透明度/缩放显现，配合细腻的收尾润色。
+- `accent-sweep`：品牌点缀色光效或色块扫过标志后自然隐去。
+- `wordmark-cascade`：字母或词组以克制的错峰节奏依次显现。
+- `splash-pop`：紧凑的 App/启动页弹出显现，附带短暂定格停留。
+- `shape-vocabulary-build`：先拼装品牌核心图形元素，再让文字标识作为高潮落位呈现。
 
-## Timing And Easing
+## 时长与缓动
 
-- Simple mark: 45-75 frames.
-- Mark plus wordmark: 75-120 frames.
-- Use low-overshoot premium settles unless the brand is explicitly playful.
-- Keep final 10-20 frames stable enough for a clean logo lockup.
+- 简单图形标志：45-75 帧。
+- 图形标志 + 文字标识：75-120 帧。
+- 除非品牌调性明确偏活泼，否则采用低过冲（low-overshoot）的高级感平稳落位。
+- 结尾保留 10-20 帧的稳定停留，确保最终 Logo 组合定版清晰可读。
 
-## Ask Only When Needed
+## 按需追问
 
-- Ask for transparent vs full-frame if the intended use is unclear.
-- Ask for brand adjectives only when the prompt gives no style direction.
-- Ask whether to animate the full lockup or mark-only when both are present and
-  the requested use is ambiguous.
+- 仅在使用场景不明确时，询问需要透明背景还是全画幅背景。
+- 仅在提示词未给出任何风格方向时，询问品牌调性关键词。
+- 当素材同时包含图形与文字且用途不明确时，询问是对完整组合做动画，还是仅对图形标志做动画。
 
-## Construction Notes
+## 构建要点
 
-- Separate mark, wordmark, and accent layers when possible.
-- Keep final pose exactly aligned to the source logo.
-- If the logo has distinctive modules, strokes, or brand shapes, animate those
-  before revealing the wordmark. Do not show the full answer too early.
-- Avoid distorting brand geometry through squash, bounce, rotation, or blur-like
-  effects unless the user requests that personality.
-- If a background is requested, expose `bgColor` and keep logo colors editable
-  only when useful.
+- 尽可能将图形标志、文字标识和装饰点缀拆分为独立图层。
+- 确保最终定格姿态与源 Logo 精确对齐。
+- 如果 Logo 包含极具辨识度的模块、笔画或品牌几何图形，应先让这些元素动起来，再引出文字标识；不要过早亮出最终全貌。
+- 除非用户主动要求活泼或夸张的个性，否则避免用挤压拉伸、大幅弹跳、旋转或类模糊效果去扭曲品牌几何形状。
+- 如果需要背景，暴露 `bgColor` 插槽；仅在确有定制需求时才开放 Logo 颜色可编辑。
 
-## Common Failure Modes
+## 常见失败模式
 
-- Final frame does not match the source lockup.
-- Wordmark letter spacing drifts during or after motion.
-- Decorative effects overpower brand recognition.
-- Wordmark appears before the build earns it.
-- Transparent output accidentally includes background pixels.
+- 最终帧与原始组合定版不一致。
+- 文字标识的字间距在运动中或结束后发生偏移。
+- 装饰性特效喧宾夺主，削弱了品牌辨识度。
+- 文字标识出现得太早，前面缺乏足够的铺垫。
+- 透明背景输出中意外残留了背景像素。
 
-## Acceptance Checks
+## 验收检查
 
-- Final frame is a faithful logo lockup.
-- Lockup holds long enough to read after the reveal.
-- Transparent output contains no unintended background pixels.
-- Motion feels brand-appropriate, not generic.
-- SVG intersections, holes, masks, and strokes render correctly in Skottie.
+- 最终帧忠实还原了源 Logo 的组合定版。
+- 显现完成后，定版停留时间足以让观众看清。
+- 透明输出中不含任何多余的背景像素。
+- 动效气质贴合品牌定位，而非千篇一律的通用模板感。
+- SVG 的交集、镂空、遮罩和描边在 Skottie 中均正确渲染。

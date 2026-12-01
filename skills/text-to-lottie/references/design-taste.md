@@ -1,292 +1,174 @@
-# Design Taste
+# 设计审美指南（Design Taste）
 
-Use this reference when composition, typography, layout, color, or brand polish
-matters.
+当构图、字体排印、版式布局、配色或品牌质感至关重要时，请参考本指南。
 
-## Contents
+## 目录
 
-- Design Decision Loop
-- Taste Modes
-- Simplify Before Adding
-- Composition Defaults
-- Primitive Systems
-- Anti-Generic Replacements
-- Placement And Framing
-- Typography
-- Color And Material
-- Data And Figures
-- Brand-System Grammar
-- Background And Generative Fields
-- Production Polish
-- Final Design Review
+- 设计决策闭环
+- 审美模式
+- 先做减法，再做加法
+- 基础图形系统
+- 构图默认值
+- 去套路化替换
+- 构图定位与留白
+- 字体排印
+- 色彩与材质
+- 数据与数字呈现
+- 品牌系统语法
+- 背景与生成式场域
+- 交付打磨
+- 终审设计清单
 
-## Design Decision Loop
+## 设计决策闭环
 
-Before authoring a designed scene, define the message, focal subject, support
-layer, accent system, and final-frame composition goal. If those choices are
-not clear, the design will usually drift toward generic shapes.
+在动手制作有设计感的场景前，先明确核心信息、视觉主体、辅助层、强调色系统以及末帧构图目标。如果这些决策不够清晰，画面往往会滑向千篇一律的通用几何图形。
 
-- Translate "clean", "technical", or "premium" into a specific system: editorial
-  light, product UI, schematic minimal, branded system map, dense dashboard
-  detail, or presentation-grade explainer.
-- Choose the taste mode before authoring: restrained product, institutional
-  data, bold social, expressive primitive, playful character, or ambient field.
-- Start with the fewest objects needed. A strong default is one focal subject,
-  one support layer, and one accent system.
-- Choose the main still image first. Motion should reveal and clarify that
-  composition, not rescue a weak final frame.
-- Decide which elements carry meaning. Decoration should either group content,
-  show state, direct attention, reinforce brand, or be removed.
-- Separate believability from density. Product or content detail is believable
-  when state, workflow, labels, and hierarchy are internally consistent, not
-  when the scene simply contains more interface fragments.
-- If hierarchy, spacing, color restraint, object necessity, or final-frame
-  quality fails, simplify and revise before finishing.
+- 将“干净”、“科技感”、“高级感”等模糊词汇转化为具体的视觉体系：杂志浅色编辑风、产品 UI 风、极简示意图、品牌系统图谱、高密度仪表盘细节或演示级解说风。
+- 动笔前先选定审美模式：克制产品风、机构数据风、强冲击社媒风、表现力基础图形风、趣味角色风或氛围场域风。
+- 从最少必需元素起步。稳健的默认配置是：一个视觉主体、一个辅助层、一套强调系统。
+- 先定主静帧画面。动效的作用是揭示并理清构图，而不是挽救一张糟糕的末帧。
+- 明确每个元素的语义职责。装饰性元素必须承担内容分组、状态表达、视线引导或品牌强化中的至少一项，否则应直接移除。
+- 区分“可信度”与“高密度”。产品或内容细节之所以可信，是因为状态、流程、标签和信息层级内部自洽，而不是简单堆砌更多界面碎片。
+- 若层级、间距、色彩克制、元素必要性或末帧品质不达标，必须先简化并修订，切勿勉强交付。
 
-## Taste Modes
+## 审美模式
 
-- Restraint-premium: neutral or one-hue palette, generous space, one functional
-  accent, calm easing. Use for product, enterprise, technical, finance, and
-  serious data.
-- Commitment-premium: one word, number, mark, or object at full focus; two-tone
-  or brand-locked color; beat-driven energy. Use for brand, social, title, and
-  launch moments that need impact.
-- Expressive primitive: one repeated shape, stroke, dot, glyph, cursor, or mark
-  carries the idea. Use arrangement and gestalt before literal illustration.
-- Ambient/generative: one anchor, one derived field, one ground. Keep the field
-  quiet enough to host foreground content.
-- Playful/character: use one emotional signature, such as blink, look, bounce,
-  or squash. Keep the rest disciplined so charm does not become clutter.
+- 克制高级感（Restraint-premium）：中性色或单色相配色、充裕留白、单一功能性强调色、沉稳缓动。适用于产品展示、企业级应用、技术架构、金融与严肃数据场景。
+- 决断高级感（Commitment-premium）：单个词、数字、标识或物体占据绝对焦点；双色调或严格锁定品牌色；由节拍驱动的能量感。适用于需要强冲击力的品牌宣发、社交媒体、片头标题与发布时刻。
+- 表现力基础图形（Expressive primitive）：用单一重复的形状、描边、圆点、字形、光标或符号承载创意。优先运用排列关系与格式塔心理，而非直白的具象插画。
+- 氛围/生成式（Ambient/generative）：一个视觉锚点、一个衍生场域、一层底面。场域应保持足够克制安静，以承托前景内容。
+- 趣味/角色感（Playful/character）：只保留一个核心情绪特征（如眨眼、张望、弹跳或挤压拉伸），其余部分保持克制有序，避免可爱变成杂乱。
 
-## Simplify Before Adding
+## 先做减法，再做加法
 
-- Prefer fewer stronger objects over many meaningful-looking details.
-- Remove, merge, resize, clarify, or rebalance existing elements before adding
-  a new object, badge, line, glow, or texture.
-- Treat a detail as valid only when it improves comprehension, hierarchy,
-  workflow clarity, state, brand signal, or reading rhythm.
-- A detail can have a role and still fail if the composition becomes crowded,
-  evenly weighted, or hard to read.
-- When the scene feels generic, first strengthen the focal subject, spacing,
-  typography, and color roles. Add effects only after the composition holds.
-- "Premium" most often fails by adding chrome: a framing card, a border, column
-  dividers, a second surface tint, or a gradient. Treat the word as a cue to
-  subtract. Strengthen scale, weight, brightness, and spacing first; reach for a
-  container only if removing it would lose meaning.
+- 宁要少数强有力的主体元素，不要一堆看似有意义的琐碎细节。
+- 在新增任何物体、角标、线条、发光或纹理之前，先尝试移除、合并、缩放、澄清或重新平衡现有元素。
+- 只有当某个细节能提升理解度、信息层级、流程清晰度、状态表达、品牌识别或阅读节奏时，它才具有合理性。
+- 即使某个细节有明确职责，只要它让构图变得拥挤、主次均等或难以阅读，同样视为失败。
+- 当画面显得平庸套路时，优先强化视觉主体、留白间距、字体排印与色彩角色。待基础构图立住之后，再考虑叠加特效。
+- 追求“高级感”时最常见的败笔是盲目堆砌容器装饰（chrome）：外框卡片、描边边框、分栏线、第二层底色或渐变。请把“高级感”当作做减法的信号——优先强化字号比例、字重、明度对比与空间留白；只有当移除容器会导致语义丢失时，才使用容器。
 
-## Primitive Systems
+## 基础图形系统
 
-- Build richness from one primitive repeated or varied by scale, density,
-  position, value, or timing.
-- A single stroke, dot, ring, capsule, glyph, or geometric mark can become logo,
-  texture, diagram, loader, or accent when used consistently.
-- Density is acceptable when it is one motif multiplied. Many unrelated motifs
-  read as clutter.
-- If using an expressive primitive, make the arrangement carry meaning:
-  overlap, orbit, chain, bracket, grid, radial order, or figure/ground.
-- Avoid literal clip-art when an abstract relationship can explain the message
-  more clearly.
+- 通过对单一基础图形进行缩放、密度、位置、明度或时序变化来构建丰富度。
+- 只要用法统一，一条描边、一个圆点、一个圆环、一颗胶囊、一个字形或几何符号，就能演变为 Logo、纹理、图表、加载动画或视觉点缀。
+- 当高密度来自同一母题的有序重复时，画面依然干净；多种互不相关的视觉母题混杂在一起才会显得凌乱。
+- 若使用表现力基础图形，需让排列结构本身传递语义：叠加、轨道、链条、括号、网格、径向秩序或图底关系。
+- 当抽象关系能更清晰地阐明观点时，避免使用直白生硬的剪贴画（clip-art）。
 
-## Composition Defaults
+## 构图默认值
 
-- Start with a clear hierarchy: primary subject, supporting detail, accent.
-- Keep the object budget visible while designing: focal subject first, support
-  second, accent last.
-- Compose the first and final frames as intentional still designs.
-- Use visual center, not only mathematical center. Round shapes, tall marks, and
-  asymmetric logos may need optical nudging.
-- Keep safe margins around text, logos, and overlays. Leave extra room for
-  motion overshoot and blur-like effects.
-- Use negative space as an active design element; do not fill every empty area.
-- Align to a simple grid, baseline, or optical axis. Break alignment only when
-  the concept clearly benefits.
+- 从清晰的层级出发：视觉主体（Primary）→ 辅助信息（Support）→ 强调点缀（Accent）。
+- 设计过程中始终控制元素预算：先立主体，再配辅助，最后加点缀。
+- 将首帧与末帧都当作独立的平面设计作品来构图。
+- 追求视觉中心而非纯数学中心。圆形、修长标识或不对称 Logo 往往需要微小的视觉偏移校准。
+- 为文字、Logo 和叠加层留足安全边距，同时为运动过冲（overshoot）和模糊类效果预留额外空间。
+- 将负空间视为积极的设计元素，切勿把每一块空白都填满。
+- 对齐到简洁的网格、基线或视觉轴线上；仅在概念明确需要时才打破对齐。
 
-## Anti-Generic Replacements
+## 去套路化替换
 
-- Do not default to dark grids, blue arrows, empty cards, monospaced labels, or
-  decorative circles for technical work. Use a chosen visual system with clear
-  information hierarchy.
-- Replace empty rounded cards with meaningful node details: icons, mini UI
-  fragments, step numbers, labels, thumbnails, status marks, metrics, or data
-  hints.
-- Replace arbitrary accent circles with ports, badges, state indicators,
-  handles, highlights, or remove them.
-- Replace decorative grid wallpaper with structural alignment, section bands,
-  subtle dividers, real axes, or whitespace.
-- Replace generic glow with a focal halo, active-state emphasis, masked material
-  pass, or no effect.
+- 做技术题材时，切勿条件反射地使用暗色网格、蓝色箭头、空心卡片、等宽标签或装饰性圆圈。应选用信息层级清晰的特定视觉体系。
+- 将空洞的圆角卡片替换为有实质语义的节点细节：图标、迷你 UI 片段、步骤编号、标签、缩略图、状态标记、核心指标或数据提示。
+- 将随意的装饰圆点替换为接口端口、徽章、状态指示灯、操控手柄、高亮标记，或干脆删掉。
+- 将装饰性网格壁纸替换为结构化对齐、分区色带、极细分割线、真实坐标轴或纯粹留白。
+- 将廉价泛滥的通用发光替换为焦点光晕、激活态强调、遮罩质感扫光，或直接去掉特效。
 
-## Placement And Framing
+## 构图定位与留白
 
-- For transparent assets, frame the artwork tightly enough to feel usable but
-  leave breathing room for motion.
-- For full-frame scenes, keep the subject away from edges unless edge contact is
-  part of the design.
-- Preserve logo lockups. Do not change mark/wordmark proportions, spacing,
-  rotation, or final alignment unless explicitly asked.
-- Check whether the animation's final resting pose is the intended exported
-  asset, not an in-between state.
+- 对于透明底素材，画幅裁切应足够紧凑以便复用，同时为动效位移留出呼吸空间。
+- 对于全画幅场景，除非贴边是刻意设计，否则主体应远离画布边缘。
+- 严格维护 Logo 锁定组合（lockup）。除非明确要求，否则不要更改图形与文字的比例、间距、旋转角度或最终对齐关系。
+- 检查动画最终静止姿态是否为预期的交付成果，而非某个过渡中间态。
 
-## Typography
+## 字体排印
 
-- Use one main type idea per composition: editorial, utilitarian, kinetic,
-  playful, or premium.
-- Decide the focal line or phrase before styling support text.
-- Choose type for voice: serif for human/editorial authority, grotesque for
-  product/function, monospace for technical labels, expressive type only when
-  the words are the subject.
-- Large light-weight type can feel more premium than heavy bold in restrained
-  institutional scenes; heavy bold suits loud social and title work.
-- Keep text readable at the intended size. Avoid crowding edges.
-- Split long text into deliberate lines; do not let line breaks feel accidental.
-- Establish type hierarchy with size, weight, case, and spacing before adding
-  effects.
-- Balance text blocks optically: line length, rag, weight, and spacing should
-  feel stable in the final frame.
-- When two text runs of different sizes share a row (label and value, name and
-  number, icon and caption), align them by their cap-height centers, not by a
-  shared baseline. A shared baseline makes the smaller run appear to sink. Center
-  a single run inside a container by its cap-height box, not the em box or the
-  baseline. See `player-contract.md` "Vector Text Vertical Placement" for the
-  formula, since vector text has no auto-centering.
-- Set vertical spacing between stacked text blocks relative to type size, not by
-  eyeballed pixels. A workable default for a headline and the line directly below
-  it is a gap of about 0.5 to 0.8 of the headline cap height; keep one consistent
-  spacing step between sibling blocks so the rhythm reads deliberate.
-- Use monospaced type only for code, data, terminals, or system-like content.
-- Use weight, size, and timing before adding decorative elements.
-- Convert to paths when exact font rendering matters and font support is
-  uncertain.
+- 每个合成作品只采用一种核心字体气质：编辑杂志风、实用工具风、动态字体风、趣味风或克制高级风。
+- 先确立视觉焦点行或核心短语，再设计辅助文案样式。
+- 按语境选字体：衬线体（serif）适合人文与编辑权威感，无衬线体（grotesque）适合产品与功能表达，等宽体（monospace）适合技术标注；仅当文字本身就是视觉主角时，才使用强表现力艺术字。
+- 在克制的机构或品牌场景中，大字号细字重往往比厚重粗体更具高级感；厚重粗体则更适合高张力的社交媒体与片头标题。
+- 确保文字在目标尺寸下清晰易读，避免紧贴画布边缘。
+- 长文本应主动进行有意识的断行，切勿让换行显得随意偶发。
+- 先通过字号、字重、大小写与字距建立文字层级，再考虑添加视觉特效。
+- 从视觉上平衡文字块：末帧中的行长、右边参差（rag）、字重与间距应显得稳重协调。
+- 当同一行存在两段不同字号的文本时（如标签与数值、名称与编号、图标与说明），按**大写字高中心（cap-height center）**对齐，而非共用基线。共用基线会让小号文字看起来明显下沉。单段文本在容器内居中时，也应按大写字高框居中，而非按 em 框或基线。矢量文本无自动居中机制，具体计算公式见 `player-contract.md` 的“矢量文本的垂直定位”章节。
+- 堆叠文本块之间的垂直间距应与字号成比例，而非凭肉眼估算像素。主标题与紧邻副标题之间的稳健默认值约为标题大写字高的 `0.5` 至 `0.8` 倍；同级文本块之间保持统一的间距步长，让阅读节奏显得克制有序。
+- 仅在代码、数据、终端或系统类内容中使用等宽字体。
+- 优先使用字重、字号与出场时序来区分层次，最后才考虑装饰性元素。
+- 当对精确字形渲染要求极高且目标字体环境不确定时，再考虑转为矢量路径。
 
-## Color And Material
+## 色彩与材质
 
-- Start from source/brand colors when provided.
-- When no brand system is provided, prefer a premium pure black/white
-  (`000`/`fff`) contrast or another deliberate premium palette; use warm
-  near-black and cream/off-white tones only when the user asks for them.
-- Use one dominant neutral or background, one primary color, and one accent
-  unless the concept demands more.
-- Assign color roles before adding new colors: background/neutral, focal
-  subject, accent, and optional semantic state.
-- Quarantine saturation to one expressive element, or make every color teach a
-  category, state, comparison, or brand role.
-- Do not let multiple accents compete for the same level of attention.
-- Use tonal steps, hairlines, and brightness ramps for depth before shadows,
-  glow, glass, or blur.
-- Chrome/container budget is `0` by default. A framing card, container, border,
-  or divider must do a job that whitespace and alignment cannot, or it is
-  removed. Separate grids and columns with negative space and alignment first, a
-  single hairline second, and a filled or bordered card last. Carry hierarchy
-  with type weight, scale, brightness, and grouping, not with chrome.
-- Use one surface tone. Do not stack two near-black or two near-white tints to
-  fake a "surface"; layered low-contrast darks (or lights) read as a muddy box.
-  If a card surface must differ from the background, make it one deliberate step
-  with a clear purpose, not an arbitrary second tint.
-- If dividers are genuinely needed, use one weight and one color for all of them,
-  the title rule and any column rules included. Slightly different divider or
-  border colors per element is a classic low-taste tell.
-- Avoid muddy gradients, arbitrary glows, and decorative effects that reduce
-  legibility.
-- When using glass/metal/glow effects, keep the base composition readable with
-  the effect removed.
-- Verify color contrast on the intended background or transparent preview.
+- 若提供了品牌色或源素材配色，务必以此为起点。
+- 若未指定品牌体系，优先采用高级感的纯黑白对比（`000`/`fff`）或其他经过深思熟虑的高级配色；仅当用户明确要求时，才使用暖炭黑与米白/奶油白等暖色调。
+- 除非概念明确需要，默认采用“一种主导中性色/背景 + 一种主色 + 一种强调色”的结构。
+- 新增颜色前先明确色彩角色：背景/中性色、视觉主体、强调色以及可选的语义状态色。
+- 将高饱和度隔离在单一核心表现元素上，或确保每一种颜色都在传递明确的分类、状态、对比或品牌角色。
+- 切勿让多个强调色在同一视觉层级上互相抢戏。
+- 优先通过明度阶梯、极细分割线（hairline）和亮度渐变营造层次，其次才考虑阴影、发光、毛玻璃或模糊效果。
+- 容器装饰（chrome/container）的默认预算为 `0`。任何外框卡片、容器、边框或分割线都必须承担留白与对齐无法完成的任务，否则应予以移除。分隔网格与栏位时，第一选择是负空间与对齐，第二选择是单一极细分割线，最后才考虑填充或描边卡片。用字重、比例、明度与分组承载层级，而不是靠画框。
+- 保持单一表面色阶。切勿叠加两种接近纯黑或接近纯白的低对比色块来伪造“材质层”——多层低对比暗色（或亮色）叠在一起只会显得脏糊。如果卡片底面确实需要区别于背景，请采用一步清晰、有明确目的的明度跨度，而非随意加一层相近底色。
+- 若确实需要分割线，全场景所有分割线（包括标题横线与栏间竖线）必须统一线宽与颜色。不同元素的分割线或边框颜色略有偏差，是典型的低质感破绽。
+- 避免脏糊的渐变、随意的发光以及降低可读性的装饰特效。
+- 使用玻璃、金属或发光质感时，需保证即使去掉特效，基础构图依然清晰可读。
+- 务必在目标背景色或透明预览环境下核查色彩对比度。
 
-## Data And Figures
+## 数据与数字呈现
 
-- The headline should state the insight; the chart or number confirms it.
-- Pick the layout by the data job: hero figure, KPI grid, stat-card triad,
-  comparison chart, progress card, dashboard metric, social proof, or heat map.
-- Big figures should lead with extreme figure-to-label scale contrast.
-- Default a stat triad to either even self-contained cards or borderless figures
-  floating in negative space, separated by whitespace. Do not wrap the group in
-  an extra outer framing card, and do not put dividers between the columns unless
-  whitespace alone fails; if they are needed, use one hairline of one color
-  between equal columns only.
-- Direct-label values. Avoid forcing viewers to decode axes, legends, or chart
-  clutter.
-- Use one semantic accent against neutral, two values of one hue, or one
-  saturated hue per card. Do not use rainbow color decoratively.
-- Encode magnitude spatially when useful: size, bar height, strip width, ring
-  nesting, heat rank, or actual-vs-goal contrast.
-- Credibility comes from concrete scope signals: counts, source totals,
-  outcome-tied logos, named people, or transparent caveats.
+- 主标题陈述洞察结论，图表或数字用于佐证该结论。
+- 根据数据任务选择版式：主视觉大数字、KPI 网格、三联统计卡片、对比图表、进度卡片、仪表盘指标、社会认同背书或热力图。
+- 大数字展示应采用极致的“数字-标签”字号反差来主导视线。
+- 三联统计项默认采用均等的独立卡片，或直接以无边框数字悬浮在负空间中并通过留白分隔。切勿在三联组外再套一层多余的外框卡片，也不要在列间强加分割线（除非单纯留白无法区分；即便需要，也只在等宽列之间使用统一颜色的单条极细线）。
+- 尽量直接标注数值，避免迫使观众费力解读坐标轴、图例或杂乱的图表装饰。
+- 采用“中性色 + 单一语义强调色”、同色相双明度，或每张卡片一种饱和色。切勿将彩虹配色用于纯装饰。
+- 善用空间维度编码量级：尺寸大小、柱条高度、条带宽度、圆环嵌套、热力排序或实际值与目标值的对比。
+- 可信度来自具体的范围信号：样本量、数据源总数、与结果挂钩的品牌标识、实名人物或透明的口径说明。
 
-## Brand-System Grammar
+## 品牌系统语法
 
-- For multi-scene work, lock one layout skeleton, type system, and accent rule
-  before designing variants.
-- Use polarity flips, saturated-card variants, or theme slots for rhythm without
-  inventing a new design language per scene.
-- Apply the same restraint to utility content: timelines, address cards,
-  event rows, and labels should use the same grid, hairlines, and type system.
-- A recurring signature device can make a system ownable, but it must stay
-  tonal or semantic instead of competing with the focal subject.
+- 进行多场景系列创作时，先锁定统一的版式骨架、字体系统与强调色规则，再延展各个变体。
+- 通过明暗极性翻转、饱和色卡片变体或主题插槽制造视觉节奏，而不要每个场景另起炉灶发明一套新设计语言。
+- 对功能性内容保持同等克制：时间轴、地址卡片、活动日程行和标注都应沿用同一套网格、极细线与字体系统。
+- 重复出现的标志性视觉元素可以让品牌体系更具专属感，但它必须保持低调色调或明确语义，不能喧宾夺主。
 
-## Background And Generative Fields
+## 背景与生成式场域
 
-- Build ambient fields from one anchor plus one derived field on one ground.
-- Prefer fields generated from the subject, such as ripples, contours, or
-  orbiting points, over generic motif scatter.
-- Keep background fields type-free, low-contrast, and still-frame-clean unless
-  the field itself is the deliverable.
-- Use one motion archetype that fits the content: color cycle, path morph,
-  drift and twinkle, staggered draw-on, radial emanation, or phase-offset wave.
-- Make loops seamless and quiet enough that foreground content remains the
-  hierarchy.
+- 氛围场域由“一个视觉锚点 + 一个衍生场域 + 一层底面”构成。
+- 优先构建由主体自然衍生出的场域（如涟漪、等高线、轨道点阵），避免无意义的随机撒点或通用图案平铺。
+- 除非场域本身就是最终交付物，否则背景场域应保持无文字、低对比度且静帧整洁。
+- 选择一种契合内容的运动原型：色彩循环、漂移闪烁、错峰描边绘制、径向扩散、路径形变或相位偏移波纹。
+- 确保循环接缝无痕，且动态足够克制安静，使前景内容始终占据主导层级。
 
-## Production Polish
+## 交付打磨
 
-- Check frame `0`, midpoint, and the final frame as design compositions.
-- Treat first, midpoint, and final frames as the minimum still-frame check. For
-  scenes with major semantic beats, also inspect the frames where a word lands,
-  number resolves, logo locks up, chart completes, CTA appears, or camera move
-  settles.
-- The final frame should have one clear focal subject, readable support, and
-  intentional negative space.
-- The final frame should feel visually finished, not merely like the last
-  rendered frame.
-- Remove temporary construction shapes, debug colors, and placeholder names.
-- Confirm no text, stroke, glow, or reveal mask clips during motion.
-- Ensure the motion path and visual hierarchy point to the same subject.
-- Prefer fewer, better elements over many weak accents.
-- Reject placeholder-looking scenes even when they render correctly. If a node,
-  label, or accent does not communicate meaning, refine it or remove it.
-- Treat unresolved hierarchy, crowded detail, weak typography, color overload,
-  or a poor final still as blockers. Revise the scene before considering it
-  complete.
+- 将第 `0` 帧、中点帧和末帧当作平面设计作品来逐一审查。
+- 首帧、中点帧与末帧仅是最低底线。对于包含核心语义节拍的场景，还必须检查文字落位、数字定格、Logo 落版、图表绘毕、CTA 出现或镜头停稳等关键时刻的静帧。
+- 末帧必须具备唯一清晰的视觉主体、清晰可读的辅助信息以及有意识的负空间。
+- 末帧应呈现“视觉完结感”，而不仅仅是“恰好停在最后一帧”。
+- 清除所有临时辅助线、调试色块和占位名称。
+- 确认整个运动过程中没有任何文字、描边、发光或揭示遮罩遭到意外裁切。
+- 确保运动轨迹与视觉层级共同指向同一个核心主体。
+- 宁缺毋滥，用少量精良元素取代一堆平庸点缀。
+- 即使渲染完全无误，也应果断否决带有“占位草稿感”的场景。若某个节点、标签或点缀无法传递实质意义，请立即优化或删除。
+- 将层级混乱、细节拥挤、排版薄弱、色彩过载或末帧乏力视为阻塞性问题，必须修订后再标记完成。
 
-## Final Design Review
+## 终审设计清单
 
-- Check focal point first: the viewer should know where to look before reading
-  support labels or noticing accents.
-- Check placement and spacing: margins, optical centering, baseline alignment,
-  line breaks, and object spacing should feel deliberate at rest and during
-  motion.
-- Check hierarchy: scale, weight, brightness, spacing, and timing should make
-  primary, support, and accent roles obvious.
-- Check typography: line breaks, rag, casing, weight, tracking, and label
-  placement should support the message rather than fill available space.
-- Check vertical alignment and rhythm: mixed-size runs sharing a row should be
-  cap-center aligned, single runs should be optically centered in their
-  containers, and the spacing between a title and its subline (or any stacked
-  blocks) should look intentional rather than tight or arbitrary. Inspect rows
-  zoomed in, since small misalignments hide at full-frame scale.
-- Check color roles: each saturated or high-contrast color should indicate
-  brand, state, category, comparison, or focus.
-- Check object necessity: remove, merge, resize, clarify, or rebalance weak
-  elements before adding decoration, cards, glow, or extra detail.
-- If the review fails, revise the composition and recheck the affected frames
-  before finishing.
+- 检查视觉焦点：观众在阅读辅助标签或注意到点缀色之前，应一眼就知道该看哪里。
+- 检查定位与间距：边距、视觉居中、基线对齐、断行位置及元素间距在静止和运动状态下都应显得克制精准。
+- 检查信息层级：字号、字重、明度、间距与出场时序应清晰区分主体、辅助与点缀三种角色。
+- 检查字体排印：断行、右边参差、大小写、字重、字距与标签位置应服务于信息表达，而非强行填满空间。
+- 检查垂直对齐与节奏：同行混排的不同字号文本应按大写字高中心对齐，单段文本在容器内视觉居中，标题与副标题（或任意堆叠文本块）之间的间距应自然有意图而非过紧或随意。务必放大查看文本行，避免细微错位在全局缩放下被忽略。
+- 检查色彩角色：每一个高饱和或高对比色都应明确代表品牌、状态、分类、对比或焦点。
+- 检查元素必要性：在考虑添加装饰、卡片、发光或额外细节之前，先移除、合并、缩放、澄清或重新平衡薄弱元素。
+- 若复核不通过，务必修订构图并复查受影响的帧后再交付。
 
-### Premium Restraint Checklist
+### 高级克制检查表
 
-Run this scan on any premium/clean/minimal/card scene before finishing:
+在交付任何主打“高级感/干净/极简/卡片”的场景前，请逐项核对：
 
-- Zero unnecessary chrome: no framing card, border, or divider that whitespace
-  and alignment could replace.
-- Exactly one surface tone: no two stacked near-black or near-white tints.
-- One divider treatment and one color, if any divider exists at all.
-- Hierarchy reads from scale, weight, brightness, and spacing with all chrome
-  removed.
-- For each card, border, or divider present: would removing it lose meaning? If
-  not, remove it.
+- 零冗余容器装饰：不存在可用留白和对齐替代的外框卡片、边框或分割线。
+- 严格单一表面色阶：不存在两层相近的暗色或亮色底面叠放。
+- 如有分割线，全场景仅使用一种线宽与一种颜色。
+- 即使拿掉所有边框和装饰，仅凭字号比例、字重、明度与间距依然能读出清晰层级。
+- 逐一审视画面中的每个卡片、边框或分割线：删掉它会丢失语义吗？如果不会，立刻删掉。

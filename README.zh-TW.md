@@ -6,7 +6,9 @@
 [![](https://img.shields.io/badge/Follow%20for-Updates-black?logo=x&logoColor=white)](https://x.com/diffusionhq)
 [![](https://img.shields.io/badge/Combinator-F24-orange?logo=ycombinator&logoColor=white)](https://www.ycombinator.com/companies/diffusion-studio)
 
-[English](README.md) | [繁體中文](README.zh-TW.md)
+[简体中文](README.md) | [繁體中文](README.zh-TW.md)
+
+> **專案來源說明**：本專案修改自 [Diffusion Studio](https://github.com/diffusionstudio) 開放原始碼的 [diffusionstudio/lottie](https://github.com/diffusionstudio/lottie)，針對中文使用環境最佳化了文件與 CDN 來源。
 
 **Text-to-lottie** 是一套開放原始碼框架，可搭配 Claude Code、Codex 或其他支援 Skill 的程式設計 Agent，產生可用於正式環境的 Lottie 動畫。
 
@@ -28,7 +30,7 @@
 安裝 Skill：
 
 ```bash
-npx skills add diffusionstudio/lottie
+npx skills add ylfeng250/lottie-skills
 ```
 
 接著請你的程式設計 Agent 使用 `text-to-lottie` 產生 Lottie 動畫。
@@ -68,7 +70,7 @@ Agent 會設定工作區及內附的播放器；在專案中，每段動畫都�
 ### Web / 原生 HTML
 
 ```html
-<script src="https://unpkg.com/lottie-web/build/player/lottie.min.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
 
 <div id="anim"></div>
 

@@ -1,82 +1,62 @@
-# Lottie Spec Map
+# Lottie 规范速查表（Lottie Spec Map）
 
-Use this reference when authoring or debugging Lottie JSON structure. It is a
-curated map of the upstream spec for this project, not a replacement for it.
+在编写或调试 Lottie JSON 结构时请参考本文档。这是针对本项目整理的上游规范精简映射，而非完整规范的替代品。
 
-Upstream specs:
+上游规范地址：
 
 - https://github.com/lottie/lottie-spec/tree/main/docs/specs
 
-## Core Structure
+## 核心结构
 
-- Top-level documents should include `v`, `fr`, `ip`, `op`, `w`, `h`, `nm`,
-  `assets`, and `layers`.
-- `ip` is inclusive and `op` is exclusive. `ip: 0`, `op: 90`, `fr: 60` renders
-  frames `0..89`.
-- Prefer a meaningful top-level `nm`; the player shows it as the canvas label.
-- Keep assets local to the scene folder and reference images by bare filename in
-  `assets[].p`.
+- 顶层文档应包含 `v`、`fr`、`ip`、`op`、`w`、`h`、`nm`、`assets` 和 `layers`。
+- `ip` 为闭区间（包含），`op` 为开区间（不包含）。例如 `ip: 0`、`op: 90`、`fr: 60` 实际渲染的是 `0..89` 帧。
+- 建议为顶层 `nm` 设置有意义的名称，播放器会将其显示为画布标签。
+- 资源文件应存放在场景本地目录中，并在 `assets[].p` 中使用裸文件名引用图片。
 
-## Properties And Keyframes
+## 属性与关键帧
 
-- Static properties use `{ "a": 0, "k": value }`.
-- Animated properties use `{ "a": 1, "k": [keyframes] }`.
-- Keyframes must be sorted by ascending `t`.
-- Non-hold interpolation should put `o` on the start keyframe and `i` on the
-  destination keyframe; the final keyframe does not need an outgoing `o`.
-- Scalar animated values use arrays in keyframes, for example `"s": [45]` for
-  rotation or opacity.
-- Color values are RGB or RGBA floats in `0..1`; opacity values are `0..100`.
-- Easing handle `x` values are `0..1`; `y` values may exceed that range for
-  controlled overshoot.
-- A cubic-bezier `(x1,y1,x2,y2)` splits across two keyframes: it is the
-  **outgoing** handle of the start keyframe `o:{x:[x1],y:[y1]}` and the
-  **incoming** handle of the end keyframe `i:{x:[x2],y:[y2]}`.
-- Overshoot: prefer a short settle-back keyframe past the target; the compact
-  alternative is pushing the end `i.y` above 1. Anticipation: push the start
-  `o.y` below 0.
+- 静态属性格式为 `{ "a": 0, "k": value }`。
+- 动画属性格式为 `{ "a": 1, "k": [keyframes] }`。
+- 关键帧数组必须按 `t`（时间帧）升序排列。
+- 非定格（non-hold）插值应在起始关键帧设置出射句柄 `o`，在目标关键帧设置入射句柄 `i`；最后一个关键帧无需设置出射句柄 `o`。
+- 关键帧中的标量动画值须使用数组形式，例如旋转或透明度应写作 `"s": [45]`。
+- 颜色值为 `0..1` 范围的 RGB 或 RGBA 浮点数；透明度值为 `0..100`。
+- 缓动句柄的 `x` 值范围为 `0..1`；`y` 值可超出该范围以实现受控的过冲（overshoot）。
+- 三次贝塞尔曲线 `(x1,y1,x2,y2)` 横跨两个关键帧：起始关键帧的**出射（outgoing）**句柄为 `o:{x:[x1],y:[y1]}`，结束关键帧的**入射（incoming）**句柄为 `i:{x:[x2],y:[y2]}`。
+- 过冲（Overshoot）：优先采用越过目标值后短暂回弹落定的关键帧（settle-back）；紧凑替代方案是将结束帧的 `i.y` 设为大于 `1`。预备动作（Anticipation）：可将起始帧的 `o.y` 设为小于 `0`。
 
-## Layers
+## 图层（Layers）
 
-- Shape layers use `ty: 4`.
-- Image layers reference entries in `assets`.
-- Layer visibility is `ip <= frame < op`.
-- Parent transforms compose through `parent` references. Avoid cycles.
-- Mattes, masks, precomps, and time remap are valid but more fragile; use them
-  only when simpler shape/layer structure will not produce the result.
+- 形状图层使用 `ty: 4`。
+- 图片图层通过引用 `assets` 中的条目加载图像。
+- 图层可见区间为 `ip <= frame < op`。
+- 父子变换通过 `parent` 引用逐级叠加，注意避免循环引用。
+- 轨道遮罩（Mattes）、蒙版（Masks）、预合成（Precomps）与时间重映射（Time Remap）虽然符合规范但更容易出错；仅当更简单的形状/图层结构无法实现效果时再使用。
 
-## Shapes
+## 形状（Shapes）
 
-- Group related shapes with `ty: "gr"` and put the group transform
-  `ty: "tr"` last in the group's `it` array.
-- Styles apply to shapes that precede them within the current scope. A shape
-  without an applicable fill or stroke will not render.
-- Shapes render in reverse stack order inside groups. Verify visually when layer
-  order matters.
-- Common primitive types:
-  - rectangle: `ty: "rc"`
-  - ellipse: `ty: "el"`
-  - path: `ty: "sh"`
-  - polystar: `ty: "sr"`
-  - fill: `ty: "fl"`
-  - stroke: `ty: "st"`
-  - trim path: `ty: "tm"`
-  - group transform: `ty: "tr"`
+- 使用 `ty: "gr"` 将相关形状编组，并将组变换 `ty: "tr"` 放在该组 `it` 数组的最后一项。
+- 样式（填充/描边）作用于当前作用域内位于其**之前**的形状。没有对应填充或描边的形状不会被渲染。
+- 形状在编组内按**逆序**堆叠渲染。当叠放层级重要时，请务必在画面中目视验证。
+- 常用基础图元类型：
+  - 矩形：`ty: "rc"`
+  - 椭圆：`ty: "el"`
+  - 路径：`ty: "sh"`
+  - 多边形/星形：`ty: "sr"`
+  - 填充：`ty: "fl"`
+  - 描边：`ty: "st"`
+  - 修剪路径（Trim Path）：`ty: "tm"`
+  - 组变换：`ty: "tr"`
 
-## Slots
+## 插槽（Slots）
 
-- Define reusable values in top-level `slots`.
-- Reference a slot with `sid` on a compatible property.
-- Slot type is inferred from the slot value. Keep slot values compatible with
-  every property that references that `sid`.
-- If a property has a missing `sid`, renderers may fall back to the inline value
-  or a type default. Do not rely on missing slots.
+- 在顶层 `slots` 中定义可复用的可编辑参数。
+- 在类型兼容的属性上通过 `sid` 引用插槽。
+- 插槽类型由其值自动推断。务必保持插槽值类型与所有引用该 `sid` 的属性兼容。
+- 若属性引用了不存在的 `sid`，渲染器可能会回退到内联值或类型默认值，切勿依赖缺失的插槽。
 
-## Asset And Renderer Notes
+## 资源与渲染器注意事项
 
-- Image asset dimensions should match the expected `w` and `h` bounds when
-  possible.
-- SVG, masks, gradients, blend modes, and intersections can differ between
-  renderers. Verify in Skottie.
-- Avoid expressions or renderer-specific extensions unless the player explicitly
-  supports them.
+- 图片资源的实际像素尺寸应尽可能匹配预期的 `w` 和 `h` 边界。
+- SVG、遮罩、渐变、混合模式（blend modes）与路径相交在不同渲染器间可能存在差异，务必在 Skottie 中实际验证。
+- 除非播放器明确支持，否则避免使用表达式（expressions）或特定渲染器的私有扩展。

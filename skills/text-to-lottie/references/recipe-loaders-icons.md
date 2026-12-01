@@ -1,70 +1,66 @@
-# Recipe: Loaders, Icons, And State Feedback
+# 方案：加载器、图标与状态反馈
 
-Use for loaders, spinners, progress loops, badges, simple icons, success/error
-states, warning alerts, empty states, and compact status animations.
+适用于加载器（loader）、旋转指示器（spinner）、进度循环、徽章、简洁图标、成功/失败状态、警告提示、空状态以及紧凑型状态反馈动画。
 
-## User-Language Aliases
+## 用户常用表达
 
-- "loading spinner", "looping loader", "progress ring", "animated icon"
-- "success check", "error x", "warning triangle", "complete animation"
-- "toast icon", "empty state", "status badge", "done indicator"
+- "loading spinner"、"looping loader"、"progress ring"、"animated icon"（如：“加载菊花/旋转加载”、“循环加载动效”、“进度环”、“动态图标”）
+- "success check"、"error x"、"warning triangle"、"complete animation"（如：“成功对勾”、“错误叉号”、“警告三角”、“完成动画”）
+- "toast icon"、"empty state"、"status badge"、"done indicator"（如：“轻提示图标”、“空状态”、“状态徽章”、“完成指示器”）
 
-## Defaults
+## 默认规范
 
-- Transparent background.
-- Loop cleanly for loaders/spinners/progress.
-- Play once and settle for success/error/warning states unless looping is asked.
-- Keep geometry crisp and readable at small sizes.
-- Prefer one primitive or icon idea repeated with phase offsets over unrelated
-  moving parts.
-- Add only one charm gesture, such as blink, bounce, pulse, or draw-on, when it
-  fits the brand tone.
+- 默认使用透明背景。
+- 加载器、旋转指示器和进度类动画需实现无缝循环。
+- 成功、错误、警告等状态反馈默认播放一次并稳定落位，除非明确要求循环。
+- 在小尺寸下依然保持几何清晰、易于辨认。
+- 优先围绕单一基础图形或图标创意做相位偏移（phase offset）重复运动，而非堆砌互不相关的运动部件。
+- 仅在符合品牌调性时，添加一处克制的点睛动作（如眨眼、微弹、脉冲或描边绘制）。
 
-## Presets
+## 预设风格
 
-- `orbital-loader`: rotating dots or marks with seamless timing.
-- `stroke-trace`: icon stroke draws, holds briefly, then resets or loops.
-- `pulse-badge`: compact scale/opacity pulse around a status symbol.
-- `check-complete`: path draw plus short settle for success states.
-- `error-shake`: brief x/alert emphasis, controlled and not frantic.
-- `warning-pulse`: triangle/badge reveal with restrained attention pulse.
-- `scan-progress`: linear or radial progress sweep with controlled repetition.
-- `phase-dots`: repeated dots or marks animate with offset timing and a matched
-  loop seam.
+- `orbital-loader`：节奏无缝的旋转圆点或标志。
+- `stroke-trace`：图标描边绘制显现，短暂定格后复位或循环。
+- `pulse-badge`：围绕状态符号的紧凑缩放/透明度脉冲效果。
+- `check-complete`：路径绘制配合短暂落位，适用于成功状态。
+- `error-shake`：简短克制的叉号/警示抖动强调，避免过于狂躁。
+- `warning-pulse`：三角形/徽章显现，配合克制的提醒脉冲。
+- `scan-progress`：节奏受控的线性或环形进度扫动循环。
+- `phase-dots`：一组重复的圆点或图形以错峰相位运动，并精确衔接循环接缝。
 
-## Timing And Easing
+## 时长与缓动
 
-- State feedback: 30-75 frames with a stable final pose.
-- Loaders: 60-120 frame seamless loops.
-- Use continuous linear only for rotational/progress loops.
-- Use short ease-out or low-bounce spring-like settles for success states.
+- 状态反馈：30-75 帧，结尾保持稳定定格姿态。
+- 加载器：60-120 帧的无缝循环。
+- 仅在持续旋转或进度循环中使用连续线性（linear）变化。
+- 成功状态优先使用短促的缓出（ease-out）或低回弹的类弹簧落位。
 
-## Ask Only When Needed
+## 按需追问
 
-- Ask loop vs one-shot only if the request is ambiguous.
-- Ask target size if the icon must fit a specific UI slot.
-- Ask brand/accent color if no source style exists.
+- 仅当请求意图不明确时，询问需要循环播放还是单次播放。
+- 如果图标需要嵌入特定 UI 插槽，询问目标展示尺寸。
+- 如果没有参考视觉风格，询问品牌主色或点缀色。
 
-## Construction Notes
+## 构建要点
 
-- Use trim paths for strokes, checks, rings, and circular loaders.
-- Match first and last frames for loops.
-- Engineer loop seams with identical first/last state or a period-locked cycle.
-- Avoid excessive detail below small-icon sizes.
-- Expose slots for accent color, stroke width, and background only if full-frame.
+- 对描边、对勾、圆环和圆形加载器优先使用修剪路径（trim paths）。
+- 循环动画必须确保首帧与尾帧状态吻合。
+- 通过一致的首尾状态或周期锁定的循环节拍，精心处理循环接缝。
+- 避免在小尺寸图标上堆砌过多细节。
+- 开放点缀色和描边宽度的插槽；仅在全画幅模式下暴露背景插槽。
 
-## Common Failure Modes
+## 常见失败模式
 
-- Loop seam is visible.
-- Repeated parts move in lockstep and feel mechanical.
-- Icon becomes unrecognizable during motion.
-- State animation feels too playful for an error/warning.
-- Stroke caps or joins render differently than expected.
+- 循环接缝处出现明显卡顿或跳变。
+- 重复元素完全同步齐步运动，显得僵硬机械。
+- 图标在运动过程中失去可辨识度。
+- 错误或警告状态动效过于轻浮活泼。
+- 描边端点或连接处的渲染结果与预期不符。
 
-## Acceptance Checks
+## 验收检查
 
-- Loop seam is invisible when looping.
-- Repeated motion uses phase offset unless lockstep is intentional.
-- Icon remains recognizable during motion.
-- Timing feels useful, not frantic.
-- Transparent output has no unwanted background layer.
+- 循环播放时完全看不出接缝。
+- 除非刻意追求齐步效果，否则重复运动均带有合理的相位偏移。
+- 图标在运动全程保持清晰可辨。
+- 节奏干脆实用，不显得急促慌乱。
+- 透明输出中不包含多余的背景图层。

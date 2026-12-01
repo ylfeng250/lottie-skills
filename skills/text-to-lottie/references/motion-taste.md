@@ -1,260 +1,172 @@
-# Motion Taste
+# 动效审美指南（Motion Taste）
 
-Use this reference when choosing pacing, easings, staging, or animation style.
+在选择节奏、缓动曲线、调度编排或动画风格时，请参考本指南。
 
-## Contents
+## 目录
 
-- Principles
-- Timing Defaults
-- Easing Anchors
-- Choreography
-- Reveal Grammar
-- Chapterization And Transition Grammar
-- Motion Economy
-- Typography Choreography
-- Data And Figure Motion
-- Camera, Parallax, And Scene Motion
-- Path Reveals And Loops
-- Loop And Generative Motion
-- Style Presets
-- Render-Aware Motion
-- Final Motion Review
-- Checks
+- 核心原则
+- 时长默认值
+- 缓动锚点
+- 编排与调度
+- 揭示语法
+- 章节化与转场语法
+- 动效经济性
+- 动态字体编排
+- 数据与数字动效
+- 镜头、视差与场景运动
+- 路径揭示与循环
+- 循环与生成式动效
+- 风格预设
+- 面向渲染的动效设计
+- 终审动效复核
+- 核查要点
 
-## Principles
+## 核心原则
 
-- Stage motion in readable beats: anticipation, action/reveal, settle.
-- Give the primary subject the clearest timing. Secondary elements should support
-  it, not compete.
-- Match easing to intent. Functional UI needs speed and clarity; brand motion can
-  hold longer; playful effects can overshoot more.
-- Avoid linear interpolation unless mechanical motion is the intent.
-- Avoid generic easing where every property shares the same timing by default.
-  Use locked timing for rigid/UI-stable motion, and offset opacity, position,
-  scale, or trim timing only when it improves choreography.
+- 按清晰可读的节拍编排运动：预备（anticipation）→ 动作/揭示（action/reveal）→ 落定（settle）。
+- 把最清晰的时序留给视觉主体；次要元素负责烘托配合，切忌喧宾夺主。
+- 让缓动服务于意图。功能性 UI 追求干脆利落，品牌动效可以适度延长停顿，趣味效果则可增加过冲弹性。
+- 除非刻意表现机械运动，否则避免使用线性插值（linear）。
+- 避免所有属性默认套用完全相同的“一刀切”缓动与时序。刚性/稳态 UI 运动可采用同步锁定时间轴；而透明度、位移、缩放或修剪路径（trim）的时序错峰，则只在确实能提升编排质感时使用。
 
-## Timing Defaults
+## 时长默认值
 
-- UI microinteractions: 12-30 frames at 60 fps.
-- State feedback icons: 30-75 frames, usually with a short hold.
-- Logo marks: 45-120 frames depending on complexity.
-- Lower thirds: 45-90 frames in, optional 30-60 frames out.
-- Typography reveals: 45-150 frames depending on text length.
-- Product/social promos: 90-180 frames for one clear message.
-- Loaders/icons: loop cleanly over 60-120 frames.
+- UI 微交互：60 fps 下 12–30 帧。
+- 状态反馈图标：30–75 帧，通常带短暂定格停顿。
+- Logo 标识动画：45–120 帧，视图形复杂度而定。
+- 字幕条（Lower thirds）：入场 45–90 帧，可选 30–60 帧出场。
+- 字体揭示：45–150 帧，视文案长度而定。
+- 产品/社媒宣传片单段：90–180 帧传达一个清晰核心信息。
+- 加载动画/循环图标：60–120 帧内实现无痕循环。
 
-## Easing Anchors
+## 缓动锚点（Easing Anchors）
 
-Known-good defaults to **derive from**, not a closed preset list. Anchors
-describe motion **behavior** (entering, settling, traveling, exiting, looping,
-cut companion), not layer type: a logo, hero, title, card, or accent each picks
-by what it is doing this beat. Bezier is `x1,y1,x2,y2`.
+以下是经过验证的可靠基准曲线，供**派生微调**使用，而非封闭死板的预设清单。锚点描述的是**运动行为**（入场、落定、位移、出场、循环、切镜衔接），而非图层类型：Logo、主视觉、标题、卡片或点缀元素，都应根据当前节拍“正在做什么”来选取锚点。贝塞尔曲线格式为 `x1,y1,x2,y2`。
 
-| anchor | behavior | cubic-bezier | feel |
+| 锚点 | 运动行为 | 三次贝塞尔曲线 | 体感特征 |
 | --- | --- | --- | --- |
-| `entrance-sharp` | entering, mask-wipe decel | `.20,.75,.34,.94` | fast in, soft land |
-| `settle-soft` | settling, count-up landing, logo lockup | `.00,.65,.51,.99` | deep ease-out, no bounce |
-| `kinetic-ui` | expressive small state move (toggle, accent) | `.85,.46,.14,.53` | lively — not every UI move |
-| `expressive-pop` | active kinetic word, brand flourish | `.94,.75,.34,.94` | fast-out + soft settle (overshoot opt-in) |
-| `travel-balanced` | object travel, camera, state-to-state | `1.00,.49,.00,.55` | S-curve ease-in-out |
-| `exit-accelerate` | exiting, hard-cut companion | `1.00,.02,.54,.42` | slow start, fast end |
-| `travel-cut` | only interrupted / masked / cut-before-settle | `.15,.85,.95,.05` | fast-slow-fast, never settles |
+| `entrance-sharp` | 入场、遮罩擦除减速 | `.20,.75,.34,.94` | 快速进入，柔和落位 |
+| `settle-soft` | 落定、数字递增定格、Logo 落版 | `.00,.65,.51,.99` | 深度缓出，无回弹 |
+| `kinetic-ui` | 富有表现力的小型状态切换（开关、点缀） | `.85,.46,.14,.53` | 灵动轻快——切忌滥用于所有 UI 交互 |
+| `expressive-pop` | 活跃动态关键词、品牌点睛动作 | `.94,.75,.34,.94` | 疾速起步 + 柔和落定（按需叠加过冲） |
+| `travel-balanced` | 物体位移、镜头运镜、状态间过渡 | `1.00,.49,.00,.55` | S 型缓入缓出 |
+| `exit-accelerate` | 离场、硬切配合动作 | `1.00,.02,.54,.42` | 慢起快走，加速离开 |
+| `travel-cut` | 仅用于被打断/遮罩切换/落定前切镜的运动 | `.15,.85,.95,.05` | 快-慢-快，永不落定 |
 
-- Derive, don't invent: start from the nearest anchor and adjust one quality —
-  acceleration, coast, landing softness, exit speed, overshoot. Reach for a new
-  curve only when no anchor fits.
-- Per-property orchestration: choose *how* properties coordinate, not just which
-  easing each uses — match the method to the motion character. *Locked*
-  (start/end together) for UI, panels, buttons, mechanical/synced state.
-  *Lead/follow* (one property leads a few frames, another follows) for
-  logo/hero/organic, where position, scale, rotation, opacity, masks, trim, or
-  number changes may use different curves, start/end frames, or durations.
-  *Primary/secondary* (one property carries the motion, others support subtly).
-  *Early-opacity/late-settle* (opacity resolves fast while position/scale keeps
-  settling, for readability). *Single-property overshoot* (only scale or
-  rotation overshoots, position stays controlled).
-- Hierarchy: only the focal element gets the strongest personality
-  (`expressive-pop`, overshoot, snap); support uses quieter anchors
-  (`settle-soft`, `travel-balanced`).
-- Distance/duration: large travel → smoother acceleration and more time (don't
-  snap); tiny UI → short, not theatrical; camera → calmer than the objects in it.
-- Typography: support `settle-soft`; active word `expressive-pop`/`entrance-sharp`.
-  Count-up: near-linear digits, `settle-soft` landing. Mask-wipe: `entrance-sharp`,
-  revealed content `settle-soft`.
-- Hard cut / jump cut / chapter transition: outgoing `exit-accelerate` (or
-  `travel-cut` for long travel), cut before it settles; pair with a motion-masked
-  swap when continuity matters — see Chapterization And Transition Grammar.
-- Loop reset: match first/last velocity; use a visible reset only via
-  `exit-accelerate`+cut.
-- Overshoot: small, premium-off by default. Prefer a settle-back keyframe (past
-  the target, then ease back — Skottie-safe); end `i.y` ~1.08 to 1.2 is the
-  compact alternative.
-- Also useful: anticipate (pull slightly opposite before a fast reveal),
-  steps/holds (typewriter, counters, scans, technical beats), and continuous
-  linear (rotations, scanners, progress loops, mechanical seams).
+- 派生而非凭空发明：从最接近的锚点出发，只微调其中某一项特质——加速度、滑行感、落定柔和度、离场速度或过冲量。只有当没有任何锚点适用时，才另起炉灶画新曲线。
+- 多属性协同编排：不仅要选每个属性的缓动曲线，更要决定属性之间*如何协同*，使其契合运动性格。*同步锁定（Locked）*（起止帧完全一致）适合 UI、面板、按钮与机械/同步状态；*主从错峰（Lead/follow）*（一个属性先行数帧，另一属性紧随其后）适合 Logo、主视觉与有机运动，此时位移、缩放、旋转、透明度、遮罩、修剪路径或数值变化可采用不同的曲线、起止帧或时长；*主次配合（Primary/secondary）*（一个属性主导运动，其余属性细微烘托）；*快显慢落（Early-opacity/late-settle）*（透明度迅速到位而位移/缩放继续柔和落定，保障阅读清晰度）；*单属性过冲（Single-property overshoot）*（仅缩放或旋转略微过冲，位移保持克制稳定）。
+- 层级区分：只有视觉焦点才配拥有最强烈的个性（`expressive-pop`、过冲、利落停顿）；辅助元素应使用更安静的锚点（`settle-soft`、`travel-balanced`）。
+- 距离与时长匹配：长距离位移应配更平滑的加速与更充足的时长（不要生硬瞬移）；微小 UI 变化应短促利落，切忌戏剧化；镜头运动应比画面内的物体更沉稳克制。
+- 字体动效：辅助文字用 `settle-soft`；高亮关键词用 `expressive-pop`/`entrance-sharp`。数字递增用近线性跳变配 `settle-soft` 落定。遮罩擦除用 `entrance-sharp`，被揭示的内容用 `settle-soft`。
+- 硬切 / 跳切 / 章节转场：离场用 `exit-accelerate`（长距离位移可用 `travel-cut`），在落定之前切镜；需要连续性时配合运动遮罩切换——详见“章节化与转场语法”。
+- 循环复位：匹配首尾速度；仅当需要可见复位时才使用 `exit-accelerate` + 切镜。
+- 过冲（Overshoot）：幅度宜小，高级感场景默认关闭。优先使用越过目标值再缓回落定的关键帧（settle-back keyframe，对 Skottie 完全安全）；若需紧凑写法，可将结束帧 `i.y` 设为约 `1.08` 到 `1.2`。
+- 其他常用手法：预备动作（快速揭示前先反向微拉）、步进/定格（打字机、计数器、扫描线、技术节拍）以及连续线性运动（持续旋转、扫描、进度循环、机械接缝）。
 
-## Choreography
+## 编排与调度（Choreography）
 
-- Decide the lead element, then delay supporting elements by 2-8 frames for
-  compact UI and 4-14 frames for expressive scenes.
-- Stagger from the meaningful origin: first, center, last, path direction, or
-  focal point.
-- Let opacity often start after movement begins and finish before the settle.
-- Do not animate every property on every layer. Stillness gives motion contrast.
-- Scrub around the settle. The final 10-20 percent of motion should feel
-  intentional, not like a numerical drift.
+- 先确定领衔元素，再让辅助元素顺延错峰：紧凑 UI 延迟 2–8 帧，表现力场景延迟 4–14 帧。
+- 从有意义的起点触发错峰：首位、中心、末尾、路径行进方向或视觉焦点。
+- 通常让透明度变化晚于位移启动，并在位移彻底落定前完成显现。
+- 不要给每个图层的每个属性都加动画。“静”能衬托出“动”的张力。
+- 反复拖动检查落定阶段。运动最后 10%–20% 的收尾必须显得有意图且利落，绝不能像数值漂移一样拖泥带水。
 
-## Reveal Grammar
+## 揭示语法（Reveal Grammar）
 
-- Use build, settle, hold as the default reveal spine. The hold is where the
-  message or brand registers.
-- Reveal in reading or importance order. Hero/focal subject lands first;
-  labels, stats, metadata, and support arrive after.
-- Stagger repeated items by about 3-6 frames for compact motion or 50-80 ms for
-  scene-level beats.
-- Prefer mask-wipes, marker sweeps, trim-path draw-ons, and purposeful cuts over
-  uniform opacity fades for premium scenes.
-- One scene or beat should have one main flourish. Too many reveals in the same
-  beat weakens hierarchy.
+- 默认采用“构建 → 落定 → 停顿（build, settle, hold）”作为揭示主干。停顿阶段才是观众真正记住信息或品牌的时刻。
+- 按阅读顺序或重要性依次揭示：核心主体最先落位，标签、统计项、元数据与辅助说明随后跟进。
+- 重复元素的错峰间隔：紧凑动效约 3–6 帧，场景级节拍约 50–80 ms。
+- 在高级感场景中，优先采用遮罩擦除、标尺扫过、修剪路径绘制与有目的的切镜，少用千篇一律的整体透明度淡入。
+- 每个场景或节拍只保留一个核心亮点动作。同一节拍内塞入过多花哨揭示会直接削弱层级。
 
-## Chapterization And Transition Grammar
+## 章节化与转场语法
 
-- Gate: if the prompt carries more than one idea (long text, lists, multiple
-  stats, timeline, before/after, problem/solution, quote+proof, walkthrough,
-  recap/story, multi-language or repeating variations), split it into chapters
-  instead of cramming one scene. A single-purpose beat (logo lockup, one CTA, one
-  stat, legal/read-critical, calm hero that must settle) stays one beat and lands.
-- Give each chapter one readable job, and let the main message get a coast or
-  hold before any seam.
-- Choose each transition by seam purpose — preserve continuity, create contrast,
-  reset rhythm, or land a point — not at random. A transition is chapter role +
-  timing + direction + cut point + masking + easing, not easing alone.
-- For dense/multi-part prompts, read
-  `references/chapterization-transition-grammar.md` for the full when/when-not,
-  roles, structure modes, transition grammar, selection, cut-on-action mechanics,
-  easing-anchor support, and guardrails.
+- 触发门槛：如果需求包含多个信息点（长文本、列表、多项数据、时间轴、前后对比、痛点/方案、引语+佐证、产品导览、回顾/故事、多语言或重复变体），请拆分为多个章节，切勿硬塞进同一个场景。而单一目的的节拍（Logo 落版、单个 CTA、单组统计、法务/强阅读条款、需要沉稳落定的主视觉）则应保持单节拍完整落定。
+- 每个章节只承担一项清晰可读的职责，并保证核心信息在切镜前拥有足够的滑行或停顿阅读窗口。
+- 根据接缝意图选择转场方式——保持连续性、制造反差、重置节奏或定格强调——切勿随机混搭。转场是“章节角色 + 时序 + 方向 + 切点 + 遮罩 + 缓动”的综合体，绝不只是选一条缓动曲线。
+- 面对高密度或多段式需求，请完整阅读 `references/chapterization-transition-grammar.md`，掌握分章边界、章节角色、结构模式、转场语法、选型逻辑、动作切镜机制、缓动支撑与防踩坑守则。
 
-## Motion Economy
+## 动效经济性
 
-- Motion should reinforce the same hierarchy as the final frame: focal subject
-  strongest, support calmer, accents lowest priority.
-- Animate fewer properties when that produces a clearer read.
-- If movement makes the scene feel busy, crowded, or unfocused, simplify the
-  visual structure before adding more motion.
-- Effects, camera moves, and staggers should never compensate for weak layout.
-  Revise the composition first.
+- 动效必须强化与末帧一致的视觉层级：主体最强，辅助更安静，点缀优先级最低。
+- 如果减少动画属性数量能让信息更清晰易读，就果断做减法。
+- 一旦运动让画面显得忙碌、拥挤或失焦，请先简化视觉结构，而不是继续堆砌动效。
+- 特效、镜头运动和错峰永远无法弥补薄弱的版式设计——务必先改构图。
 
-## Typography Choreography
+## 动态字体编排
 
-- Treat kinetic typography as phrase performance, not uniform text entrance.
-- Assign anchor, support, and active text. Let the active word or phrase carry
-  the strongest motion while support text stays calmer.
-- Use semantic easing and spacing: sharp words can hit harder, soft words can
-  settle gently, heavy words can land lower, and flowing words can travel
-  continuously.
-- Offset position, scale, mask, opacity, and layout timing so words relate to
-  the phrase instead of sharing identical keyframes.
-- Preserve reading order. Expressive motion should make the phrase clearer, not
-  harder to parse.
+- 将动态字体视为“短语演绎”，而非所有文字齐刷刷入场。
+- 明确划分锚定文字、辅助文字与活跃关键词。让活跃词或核心短语承担最强的动态表现，辅助文字保持沉稳克制。
+- 运用语义化缓动与间距：锐利有力的词汇可以落得更干脆，柔和的词汇轻轻落定，厚重的词汇可以下沉落位，流动感的词汇可以持续滑行。
+- 错开位移、缩放、遮罩、透明度与排版时序，使字词之间产生语义呼应，而不是共享完全一致的关键帧。
+- 始终维护阅读顺序。富有表现力的动效应该让短语更好理解，而不是增加阅读负担。
 
-## Data And Figure Motion
+## 数据与数字动效
 
-- Animate data by its own logic: bars grow from baseline, lines draw left to
-  right, segments widen to proportion, dots populate, rings nest or emanate,
-  and Sankey-like flows route from source to target.
-- Count figures up with baked keyframes, tabular numerals, and an ease-out
-  settle. Let labels or units arrive after the number resolves.
-- Sync labels to geometry. A point label should resolve as the line reaches it;
-  a bar value should count while the bar grows.
-- Use mask-wipes for insight headlines and trim paths for hairlines, axes,
-  connectors, rules, and chart strokes.
-- Serious data needs calm ease-out and no bounce. Small pops are acceptable only
-  for badges, consumer/wellness warmth, or bold social panels.
+- 按数据自身的逻辑驱动动画：柱状图从基线生长，折线从左向右绘制，分段条按比例延展，散点依次浮现，圆环嵌套或扩散，桑基类流向图从源头流向目标。
+- 数字递增采用烘焙关键帧、等宽数字（tabular numerals）并配以缓出落定。待数字定格后再让标签或单位落位。
+- 让标签与几何图形同步：数据点标签应在折线抵达该点时显现，柱图数值应在柱条生长的同时跳动递增。
+- 洞察类主标题用遮罩擦除揭示；极细分割线、坐标轴、连接线、标尺与图表线条用修剪路径（trim path）绘制。
+- 严肃数据只需沉稳缓出，切忌弹跳回弹。仅在徽章、消费/健康亲和类场景或强表现社媒卡片中，才允许使用轻微弹跳。
 
-## Camera, Parallax, And Scene Motion
+## 镜头、视差与场景运动
 
-- Treat camera motion as the viewer's attention, not decoration.
-- Use one dominant camera move: push in, pull out, pan, follow, or parallax.
-- Move foreground, subject, and background at different rates only when it
-  clarifies depth.
-- Keep camera easing smoother than object easing. Abrupt camera stops feel cheap.
-- Avoid pan/zoom that makes text unreadable or crops the hero subject.
+- 将镜头运动视为观众的注意力牵引，而非装饰特效。
+- 单段内只使用一种主导运镜：推进（push in）、拉远（pull out）、平移（pan）、跟随（follow）或视差（parallax）。
+- 只有当明确有助于交代景深层次时，才让前景、主体与背景以不同速率移动。
+- 镜头缓动必须比画面内物体的缓动更平顺。生硬急停的镜头会显得非常廉价。
+- 避免平移或缩放导致文字模糊难读，或意外裁切视觉主体。
 
-## Path Reveals And Loops
+## 路径揭示与循环
 
-- Path drawing should follow the natural reading or construction order.
-- Keep trim-path speed visually even; short segments may need shorter durations.
-- For handwriting/path reveals, add a slight follow-through or ink settle only
-  if it suits the style.
-- For loops, match first and last frames in position, opacity, color, and
-  perceived velocity.
+- 路径绘制应遵循自然的阅读顺序或图形构造顺序。
+- 保持修剪路径（trim-path）的视觉线速度均匀；较短线段应相应缩短时长。
+- 手写或轨迹揭示中，仅在契合风格时加入轻微的惯性跟随或墨迹落定感。
+- 循环动画必须确保首帧与末帧在位置、透明度、颜色以及视觉速度上严丝合缝。
 
-## Loop And Generative Motion
+## 循环与生成式动效
 
-- Repeated fields need phase offsets by index, distance, row, or path position.
-  Lockstep pulsing reads mechanical unless the prompt asks for it.
-- Engineer loop seams with identical first/last frames, integer wave cycles,
-  closed rotations, wrapped drift, or recycled emanation rings.
-- Give ambient loops one conceptual beat: pulse, mirror, morph, inversion,
-  density build, or recovery to order.
-- Use one repeated primitive and one main animated property where possible.
-- Rich motion is licensed when the animated abstract element carries the
-  message. Keep surrounding type, UI, and support calmer.
-- Morph the same objects between states instead of spawning unrelated new
-  objects when continuity is important.
+- 重复场域需要按索引、距离、行号或路径位置施加相位偏移。除非需求明确要求，否则齐步律动会显得呆板机械。
+- 通过一致的首末帧、整数倍波形周期、闭合旋转、首尾衔接的漂移或循环回收的扩散圆环，精确构造无痕循环接缝。
+- 给氛围循环赋予一个清晰的概念节拍：脉冲、镜像、形变、反转、密度递进或回归秩序。
+- 尽可能用单一重复基础图形搭配一个核心动画属性。
+- 当抽象动态元素本身承载核心语义时，允许更丰富的动效表现；此时周边的字体、UI 与辅助元素应相应更安静克制。
+- 当视觉连续性重要时，优先让同一组物体在状态间形变过渡，而非凭空生成毫不相干的新物体。
 
-## Style Presets
+## 风格预设
 
-- `premium-settle`: slower reveal, low overshoot, elegant final ease.
-- `kinetic-snap`: fast stagger, strong contrast, crisp settles.
-- `soft-interface`: small distances, low overshoot, short duration.
-- `technical-trace`: trim paths, precise timing, minimal flourish.
-- `ambient-loop`: no visible seam, constant perceived energy.
-- `playful-pop`: larger scale contrast, friendly overshoot, quick recovery.
-- `data-confirm`: insight headline, geometry reveal, synced count-up, calm hold.
-- `phase-field`: repeated primitive with baked offsets and seamless loop.
+- `premium-settle`：偏慢揭示、极低或无过冲、优雅绵长的末段缓出。
+- `kinetic-snap`：紧凑错峰、强节奏反差、干脆利落的落定。
+- `soft-interface`：短位移距离、低过冲、短促时长。
+- `technical-trace`：修剪路径绘制、精准时序、极简修饰。
+- `ambient-loop`：无可见接缝、恒定平稳的能量感。
+- `playful-pop`：更大缩放对比、亲和友好的过冲、轻快回弹。
+- `data-confirm`：洞察主标题、几何图形揭示、同步数字递增、沉稳停顿。
+- `phase-field`：带烘焙相位偏移的重复基础图形与无痕循环。
 
-## Render-Aware Motion
+## 面向渲染的动效设计
 
-- Bake counters, particle offsets, orbit math, physics, and expression-like
-  systems to keyframes before relying on Skottie.
-- Fake velocity with offset duplicate layers instead of motion blur.
-- Treat blur, bloom, glass, chrome, dither, true 3D, and displacement as
-  renderer-risky. Approximate with vector shapes, stacked tonal fills, or baked
-  raster assets.
-- Path morphs require compatible vertex structures. If not safe, use masks,
-  replacements, or crossfades.
-- Cap dense fields and verify performance. Repeater-based fields cannot assume
-  independent per-instance animation.
+- 在交给 Skottie 渲染前，先将计数器、粒子偏移、轨道计算、物理模拟及类表达式逻辑全部烘焙为标准关键帧。
+- 用错位复叠图层模拟速度感，不要依赖运动模糊（motion blur）。
+- 将模糊、泛光（bloom）、毛玻璃、金属光泽、抖动（dither）、真 3D 与置换效果视为渲染器高风险特性；优先使用矢量形状、多层明度填充或烘焙位图资源来近似实现。
+- 路径形变（path morph）要求首尾顶点结构兼容；若无法保证安全，改用遮罩、元素替换或叠化过渡。
+- 限制高密度场域的图元数量并实测渲染性能。基于中继器（Repeater）的场域无法实现各实例独立动画。
 
-## Final Motion Review
+## 终审动效复核
 
-- Scrub playback. First and last frames alone are not enough to judge timing,
-  stagger, readability, or settle quality.
-- Inspect key beat frames: frame `0`, early reveal or first meaningful beat,
-  midpoint, settle or near-final, `op - 1`, loop seam if looping, and semantic
-  beats where a number resolves, word lands, logo lockup forms, chart finishes
-  drawing, CTA appears, or camera move settles.
-- Check beat order: the focal subject should lead, support should follow, and
-  accents should not steal the read.
-- Check stagger origin and spacing: repeated elements should begin from the
-  meaningful source, path direction, reading order, or focal point.
-- Check timing and easing: entrances should feel intentional, not uniform;
-  settles should land cleanly without drift, snap-back, or accidental float.
-- Check readability during motion: text, data, icons, and UI states should be
-  parseable at the moments they matter.
-- If motion feels busy or hides weak layout, simplify the visual structure or
-  reduce animated properties before adding more choreography.
+- 务必拖动时间轴完整预览。仅看首帧与末帧无法判断节奏、错峰、可读性或落定质感。
+- 核查所有关键节拍帧：第 `0` 帧、早期揭示或首个语义节拍帧、中点帧、落定/近末帧、`op - 1` 帧、循环接缝帧（若为循环动画），以及数字定格、文字落位、Logo 落版、图表绘毕、CTA 出现或镜头停稳等语义节拍帧。
+- 检查节拍顺序：视觉主体必须领衔，辅助信息随后跟进，点缀绝不能抢走阅读焦点。
+- 检查错峰起点与间距：重复元素应从有意义的源头、路径方向、阅读顺序或视觉焦点出发。
+- 检查时序与缓动：入场应显得有意图而非机械划一；落定应干脆利落，不能出现拖尾漂移、突兀回弹或无故悬空。
+- 检查运动过程中的可读性：文字、数据、图标与 UI 状态在关键阅读时刻必须清晰可辨。
+- 若动效显得杂乱或只是在掩盖薄弱的版式，请先简化视觉结构或削减动画属性，而非继续堆叠编排。
 
-## Checks
+## 核查要点
 
-- Midpoint should communicate what is happening, not only look like transition
-  blur.
-- The final settle should land in the strongest composition, not only stop on a
-  valid frame.
-- Loop start/end should be invisible unless a reset is intentional.
-- Secondary motion should never distract from the requested message.
-- If an animation feels generic, adjust stagger origin, easing intent, or the
-  final settle before adding more effects.
-- For kinetic typography, reject motion where every word uses the same entrance
-  timing and property changes unless the prompt asks for a minimal reveal.
+- 中点帧必须清晰传达“正在发生什么”，而不仅仅是一团过渡残影。
+- 最终落定必须停在全片最强有力的构图上，而不仅仅是“停在一个合法帧”。
+- 除非有意做复位效果，否则循环首尾接缝必须肉眼不可见。
+- 次要动效绝不能分散观众对核心信息的注意力。
+- 如果动画显得平庸套路，先调整错峰起点、缓动意图或末段落定，再考虑叠加特效。
+- 对于动态字体作品，除非需求明确要求极简揭示，否则应果断否决“每个词都用相同入场时序与相同属性变化”的偷懒方案。
